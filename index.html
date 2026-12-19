@@ -15,7 +15,7 @@
 // Kurulumda web uygulamasının /exec ile biten linki buraya yazılır.
 const UYGULAMA = 'https://script.google.com/a/macros/stu.ihu.edu.tr/s/AKfycbwWqhb7P8I-1-27Z6TO0GtYmKcjyhTLLdl7Sap1JMm9ANuo1O4cJ9w6ZamZ2S21yNZA/exec';
 // Ana ekrandaki simge ?ac=1 ile açılır ve doğrudan uygulamaya geçer.
-if (UYGULAMA && new URLSearchParams(location.search).has('ac')) location.replace(UYGULAMA);
+if (UYGULAMA && new URLSearchParams(location.search).has('ac')) { document.documentElement.className = 'ac'; location.replace(UYGULAMA); }
 else history.replaceState(null, '', '?ac=1');
 </script>
 <style>
@@ -26,6 +26,7 @@ h1{font-size:25px;font-weight:600;letter-spacing:-.02em;margin:16px 0 4px}p{marg
 ol{margin:20px 0;padding:0 0 0 20px}li{padding:5px 0}li::marker{color:#1b5e87}
 a{display:grid;place-items:center;min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 1px #1b5e87;color:#1b5e87;font-weight:500;text-decoration:none}
 a:active{background:#eef6fb}:focus-visible{outline:3px solid #1b5e87;outline-offset:2px}[hidden]{display:none}
+.ac main{visibility:hidden}
 </style>
 </head>
 <body>
