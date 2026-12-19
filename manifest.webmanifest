@@ -1,0 +1,16 @@
+{
+  "name": "EconFin",
+  "short_name": "EconFin",
+  "description": "İbn Haldun Üniversitesi Ekonomi ve Finans Kulübü",
+  "lang": "tr",
+  "start_url": "./?ac=1",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "simge-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
