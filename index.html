@@ -8,18 +8,17 @@
 <meta name="application-name" content="EconFin">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<link rel="apple-touch-icon" sizes="180x180" href="https://sadiksefayakut-creator.github.io/econfin/simge-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="https://sadiksefayakut-creator.github.io/econfin/logo-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="simge-192.png">
-<link rel="manifest" href="manifest.webmanifest">
 <script>
 // Kurulumda web uygulamasının /exec ile biten linki buraya yazılır.
 const UYGULAMA = 'https://script.google.com/a/macros/stu.ihu.edu.tr/s/AKfycbwWqhb7P8I-1-27Z6TO0GtYmKcjyhTLLdl7Sap1JMm9ANuo1O4cJ9w6ZamZ2S21yNZA/exec';
-// Ana ekrandaki simge ?ac=1 ile açılır ve doğrudan uygulamaya geçer.
-// Bu sekmede adımlar gösterildiyse yenilenince burada kalır; yoksa simge Google sayfasından eklenir ve logo çıkmaz.
-let adimlar = false;
-try { adimlar = sessionStorage.getItem('adimlar') === '1'; } catch (e) {}
-if (UYGULAMA && !adimlar && new URLSearchParams(location.search).has('ac')) { document.documentElement.className = 'ac'; location.replace(UYGULAMA); }
-else { try { sessionStorage.setItem('adimlar', '1'); } catch (e) {} history.replaceState(null, '', '?ac=1'); }
+// iPhone logoyu alırken sayfayı ayrıca açabilir. O yüzden orada adres değişmez ve yalnızca simgeden açılınca uygulamaya geçilir.
+const android = /Android/i.test(navigator.userAgent);
+const simgeden = android ? new URLSearchParams(location.search).has('ac') : navigator.standalone === true;
+if (android) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">');
+if (simgeden) { document.documentElement.className = 'ac'; location.replace(UYGULAMA); }
 </script>
 <style>
 body{margin:0;min-height:100svh;display:grid;place-items:center;background:#fff;color:#0a2438;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
@@ -29,22 +28,21 @@ h1{font-size:25px;font-weight:600;letter-spacing:-.02em;margin:16px 0 4px}p{marg
 ol{margin:20px 0;padding:0 0 0 20px}li{padding:5px 0}li::marker{color:#1b5e87}
 a{display:grid;place-items:center;min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 1px #1b5e87;color:#1b5e87;font-weight:500;text-decoration:none}
 a:active{background:#eef6fb}:focus-visible{outline:3px solid #1b5e87;outline-offset:2px}[hidden]{display:none}
-.ac main{visibility:hidden}
+.ac p,.ac ol{display:none}.ac h1{margin-bottom:20px}
 </style>
 </head>
 <body>
 <main>
-<img src="simge-180.png" alt="">
+<img src="logo-180.png" alt="">
 <h1>EconFin</h1>
 <p>Telefonunun ana ekranına ekle, uygulama gibi açılsın.</p>
 <ol id="ios"><li>Bu sayfadayken Safari'de Paylaş düğmesine dokun.</li><li>"Ana Ekrana Ekle"yi seç.</li><li>Önizlemede bu logo görünüyorsa "Ekle"ye dokun.</li></ol>
 <ol id="android" hidden><li>Chrome'da sağ üstteki üç noktaya dokun.</li><li>"Ana ekrana ekle"yi seç.</li><li>"Ekle"ye dokun.</li></ol>
-<a id="git">Eklemeden aç</a>
+<a id="git">Uygulamayı aç</a>
 </main>
 <script>
-const android=/Android/i.test(navigator.userAgent);
 document.getElementById('ios').hidden=android;document.getElementById('android').hidden=!android;
-const git=document.getElementById('git');if(UYGULAMA)git.href=UYGULAMA;else git.hidden=true;
+document.getElementById('git').href=UYGULAMA;
 </script>
 </body>
 </html>
