@@ -4,45 +4,888 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EconFin</title>
-<meta name="apple-mobile-web-app-title" content="EconFin">
-<meta name="application-name" content="EconFin">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="İbn Haldun Üniversitesi Ekonomi ve Finans Kulübü">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-title" content="EconFin">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="https://sadiksefayakut-creator.github.io/econfin/logo-180.png">
+<link rel="apple-touch-icon" href="logo-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="simge-192.png">
-<script>
-// Kurulumda web uygulamasının /exec ile biten linki buraya yazılır.
-const UYGULAMA = 'https://script.google.com/a/macros/stu.ihu.edu.tr/s/AKfycbwWqhb7P8I-1-27Z6TO0GtYmKcjyhTLLdl7Sap1JMm9ANuo1O4cJ9w6ZamZ2S21yNZA/exec';
-// iPhone logoyu alırken sayfayı ayrıca açabilir. O yüzden orada adres değişmez ve yalnızca simgeden açılınca uygulamaya geçilir.
-const android = /Android/i.test(navigator.userAgent);
-const simgeden = android ? new URLSearchParams(location.search).has('ac') : navigator.standalone === true;
-if (android) document.head.insertAdjacentHTML('beforeend', '<link rel="manifest" href="manifest.webmanifest">');
-if (simgeden) { document.documentElement.className = 'ac'; location.replace(UYGULAMA); }
-</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
 <style>
-body{margin:0;min-height:100svh;display:grid;place-items:center;background:#fff;color:#0a2438;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-main{width:min(340px,100% - 40px);padding:32px 0}
-img{width:84px;height:84px;border-radius:19px;border:1px solid #dce7ee;display:block}
-h1{font-size:25px;font-weight:600;letter-spacing:-.02em;margin:16px 0 4px}p{margin:0;color:#536776}
-ol{margin:20px 0;padding:0 0 0 20px}li{padding:5px 0}li::marker{color:#1b5e87}
-a{display:grid;place-items:center;min-height:46px;border-radius:12px;box-shadow:inset 0 0 0 1px #1b5e87;color:#1b5e87;font-weight:500;text-decoration:none}
-a:active{background:#eef6fb}:focus-visible{outline:3px solid #1b5e87;outline-offset:2px}[hidden]{display:none}
-.ac p,.ac ol{display:none}.ac h1{margin-bottom:20px}
+:root{color-scheme:light;
+--zemin:#fff;--yuzey:#fff;--yuzey2:#f1f6f9;
+--ink:#0a2438;--soft:#536776;--cizgi:#dce7ee;
+--vurgu:#1b5e87;--vurguUst:#fff;--vurguAcik:#eef6fb;--ince:#a9cbdf;
+--red:#b3261e;--redAcik:#fbe9e7;--amblem:#1b4a66;
+--cam:#ffffffd9;--r:16px;--egri:cubic-bezier(.32,.72,0,1)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-padding:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Onest,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.in{max-width:1040px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left))}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(30px,8vw,38px);line-height:1.12;font-weight:600;letter-spacing:-.022em;text-wrap:balance}h1:focus{outline:0}
+h2{font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.012em}h3{font-size:16px;line-height:1.35;font-weight:600}
+p,h1,h2,h3,span{overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;touch-action:manipulation}
+button{min-height:44px;padding:8px 16px;border:0;border-radius:12px;background:var(--yuzey2);font-weight:600;cursor:pointer;transition:transform .12s ease-out,background-color .15s,opacity .15s;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:active{transform:scale(.97)}button:disabled{opacity:.5;cursor:default;transform:none}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}
+.ana{background:var(--vurgu);color:var(--vurguUst)}.duz{background:none;color:var(--vurgu);padding-inline:8px}.sil{color:var(--red)}
+@media(hover:hover) and (pointer:fine){button:not(:disabled):hover{opacity:.82}}
+input,textarea,select{width:100%;min-height:46px;padding:10px 14px;border:1px solid var(--cizgi);border-radius:12px;background:var(--yuzey)}
+input::placeholder,textarea::placeholder{color:var(--soft);opacity:1}
+textarea{min-height:92px;resize:vertical;line-height:1.45}
+svg{fill:none;stroke:currentColor;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round}
+.soft{color:var(--soft);font-size:14px}.red{color:var(--red);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grow{flex:1 1 0}
+
+#ust{position:sticky;top:0;z-index:10;padding-top:env(safe-area-inset-top)}
+/* Buzlu cam ayrı katmanda: header'da olursa sabit alt menüyü içine hapseder. */
+#ust::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--cam);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px)}
+#ust .in{display:flex;align-items:center;justify-content:space-between;height:56px}
+.marka{display:flex;align-items:center;gap:9px;background:none;padding:0;font-size:17px;font-weight:700;letter-spacing:-.01em}
+.marka svg{height:32px;width:28px;stroke:none}
+.hesap{padding:0;background:none;border-radius:50%;width:44px;display:grid;place-items:center}
+nav{position:fixed;inset:auto 0 0;z-index:10;display:grid;grid-template-columns:repeat(5,1fr);background:var(--cam);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-top:1px solid var(--cizgi);padding:5px 4px calc(5px + env(safe-area-inset-bottom))}
+nav button{display:grid;justify-items:center;gap:1px;min-height:50px;padding:4px 0;background:none;color:var(--soft);font-size:11px;font-weight:600}
+nav svg{width:26px;height:26px}
+nav [aria-current=page]{color:var(--vurgu)}nav [aria-current=page] svg{stroke-width:2.100}
+body.kapali nav,body.kapali .hesap{display:none}
+main{padding-block:14px calc(112px + env(safe-area-inset-bottom))}
+.baslik{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.baslik p{color:var(--soft);margin-top:5px}.baslik button{white-space:nowrap}
+@keyframes gir{from{opacity:0;transform:translateY(8px)}}
+
+.sirada{position:relative;overflow:hidden;display:block;width:100%;text-align:start;background:#0a2438;color:#f2f8fa;border-radius:22px;padding:20px;margin-bottom:26px;font-weight:400}
+.sirada>svg{position:absolute;right:-18px;top:-22px;height:190px;width:160px;stroke:none;opacity:.5}
+.sirada>*:not(svg){position:relative;display:block}
+.sirada b{font-size:15px;color:#8fd2e0;font-weight:600}.sirada .ad{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.015em;margin:26px 0 4px;max-width:24ch}.sirada .alt{color:#c3d5de;font-size:15px}
+.bolum{margin-bottom:26px}.bolum>h2{margin:0 4px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.bolum>h2 span{font-size:15px;font-weight:500;color:var(--soft);letter-spacing:0}
+.grup{background:var(--yuzey);border-radius:var(--r);overflow:hidden}
+.satir{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px;text-align:start;background:none;border-radius:0;font-weight:400;position:relative}
+.satir+.satir::before{content:"";position:absolute;top:0;right:0;left:var(--girinti,14px);border-top:1px solid var(--cizgi)}
+button.satir:active{transform:none;background:var(--yuzey2)}
+.satir>svg{width:18px;height:18px;color:var(--soft);flex:none}
+.satir .orta{flex:1}.satir .orta>span{display:block}
+.grup:focus-within{overflow:visible}
+
+.gorev{--girinti:58px;padding:0 14px 0 4px;align-items:flex-start}
+.gorev .ac{flex:1;display:flex;gap:10px;align-items:center;background:none;padding:12px 0;border-radius:0;text-align:start;font-weight:400;min-height:60px}
+.gorev .ac:active{transform:none;opacity:.6}
+.tik{width:44px;height:44px;margin-top:6px;padding:0;background:none;display:grid;place-items:center;flex:none}
+.tik i{width:25px;height:25px;border:2px solid var(--soft);border-radius:50%;display:grid;place-items:center;transition:background-color .2s,border-color .2s}
+.tik.devam i{border-color:var(--vurgu)}.tik.devam i::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--vurgu)}
+.tik[aria-checked=true] i{background:var(--vurgu);border-color:var(--vurgu)}
+.tik[aria-checked=true] i::after{content:"";width:6px;height:11px;border:solid var(--vurguUst);border-width:0 2.500px 2.500px 0;transform:translateY(-1px) rotate(45deg)}
+.tik:disabled{opacity:1}.tik:disabled i{border-style:dashed}.tik:disabled[aria-checked=true] i{border-style:solid}
+.bitti h3{color:var(--soft);text-decoration:line-through;font-weight:500}
+.yuzler{display:flex;flex:none}.yuzler>*+*{margin-left:-9px}.yuzler .yuz{box-shadow:0 0 0 2px var(--yuzey)}
+.yuz{width:32px;height:32px;border-radius:50%;flex:none;object-fit:cover;background:var(--vurguAcik);color:var(--vurgu);display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:.01em}
+.yuz.b{width:44px;height:44px;font-size:15px}.yuz.x{width:84px;height:84px;font-size:26px}
+
+.secim{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--yuzey2);border-radius:12px;padding:3px;gap:2px}
+.secim button,.secim label{min-height:44px;padding:6px 10px;border-radius:10px;background:none;font-size:15px;font-weight:600;display:grid;place-items:center;text-align:center;cursor:pointer}
+.secim [aria-pressed=true],.secim label:has(:checked){background:var(--yuzey);box-shadow:0 1px 4px #0a243826}
+.secim input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.secim label:has(:focus-visible){outline:3px solid var(--vurgu)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}.bar .secim{flex:1 1 260px;max-width:420px}
+
+.tkv{display:grid;gap:26px}.ay{background:var(--yuzey);border-radius:22px;padding:14px 10px 12px;align-self:start}
+.ay header{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px}.ay header h2{padding-left:6px}.ay header button{background:none;padding:0;width:44px;color:var(--vurgu)}.ay header svg{width:24px;height:24px;display:block;margin:auto;stroke-width:2}
+.gunler{display:grid;grid-template-columns:repeat(7,1fr)}.gunler>span{text-align:center;font-size:12px;font-weight:600;color:var(--soft);padding:4px 0 6px}
+.gunler button{background:none;padding:5px 0 0;min-height:50px;border-radius:12px;font-weight:500;display:grid;justify-items:center;align-content:start;gap:2px;font-variant-numeric:tabular-nums}
+.gunler button b{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:inherit}
+.gunler .dis{color:var(--soft);opacity:.55}.gunler [aria-current=date] b{color:var(--vurgu);font-weight:700}
+.gunler [aria-pressed=true] b{background:var(--vurgu);color:var(--vurguUst)!important;font-weight:700}
+.nk{display:flex;gap:3px;height:6px}.nk i,.ack i{width:6px;height:6px;border-radius:50%;background:var(--soft)}.nk .toplanti,.ack .toplanti{background:#1b4a66;border-radius:1px}.nk .etkinlik,.ack .etkinlik{background:#3aa0b6}
+.ack{display:flex;gap:16px;flex-wrap:wrap;padding:8px 8px 0;font-size:13px;color:var(--soft)}.ack span{display:flex;align-items:center;gap:6px}
+.saat{width:52px;flex:none;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+
+.gunk{width:50px;flex:none;text-align:center;font-size:13px;line-height:1.2;color:var(--soft);font-weight:600}.gunk b{display:block;font-size:26px;line-height:1.05;color:var(--ink);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.prog{display:block;height:5px;background:var(--yuzey2);border-radius:3px;margin-top:8px;overflow:hidden;max-width:260px}.prog i{display:block;height:100%;background:var(--vurgu);border-radius:3px}
+
+.yonetim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.kisi{position:relative;aspect-ratio:1;padding:0;border-radius:20px;overflow:hidden;background:var(--vurguAcik);color:var(--vurgu);display:grid;place-items:center;font-size:44px}
+.kisi:first-child:nth-last-child(odd){grid-column:1/-1;aspect-ratio:16/11}
+.kisi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.kisi span{position:absolute;inset:auto 0 0;padding:44px 14px 12px;text-align:start;color:#fff;background:linear-gradient(#0a243800,#0a2438e6);font-size:16px;line-height:1.25;font-weight:700}.kisi span small{display:block;font-size:14px;font-weight:500;color:#d5e6ec}
+
+.bos{background:var(--yuzey);border-radius:22px;padding:28px 22px}.bos p{color:var(--soft);margin-top:6px;max-width:52ch}.bos .row{margin-top:18px}
+.iskelet i{display:block;height:64px;border-bottom:1px solid var(--cizgi);background:linear-gradient(90deg,#0000,var(--yuzey2),#0000) 0/200% 100%;animation:parla 1.400s infinite}@keyframes parla{from{background-position:200% 0}to{background-position:-100% 0}}
+
+dialog{width:100%;max-width:none;max-height:calc(100dvh - 28px);margin:auto 0 0;border:0;border-radius:22px 22px 0 0;background:var(--zemin);color:var(--ink);padding:0 16px calc(24px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain}
+dialog[open]{animation:yuksel .42s var(--egri)}@keyframes yuksel{from{transform:translateY(100%)}}
+dialog::backdrop{background:#04101a80;animation:kar .3s}@keyframes kar{from{opacity:0}}
+dialog.tam{height:calc(100dvh - 28px)}
+.dust::before{content:"";position:absolute;top:5px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:var(--cizgi)}.dust{touch-action:none;user-select:none;-webkit-user-select:none;position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;margin:0 -16px 14px;padding:13px 8px 8px;background:var(--zemin)}
+.dust h2{font-size:17px;text-align:center;max-width:50vw}.dust>:last-child{justify-self:end}.dust>:first-child{justify-self:start}
+.dust .ana2{background:none;color:var(--vurgu);font-weight:700}
+.hata{color:var(--red);font-size:14px;font-weight:500}[aria-invalid=true]{border-color:var(--red)}
+form{display:grid;gap:18px}dialog label.al,fieldset{display:grid;gap:7px;font-weight:600;font-size:15px}label.al input,label.al textarea,label.al select{font-weight:400;font-size:16px}
+.ip{font-weight:400;color:var(--soft);font-size:14px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0 0 8px;font-weight:600;font-size:15px}
+.iki{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.cipler{display:flex;flex-wrap:wrap;gap:8px;max-height:236px;overflow:auto;padding:4px;margin:4px -4px 0}
+.cip{display:inline-flex;align-items:center;gap:8px;min-height:44px;border-radius:22px;padding:4px 14px 4px 6px;background:var(--yuzey);font-weight:500;font-size:15px;cursor:pointer}
+.cip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.cip:has(:checked){background:var(--vurgu);color:var(--vurguUst)}.cip:has(:focus-visible){outline:3px solid var(--vurgu);outline-offset:2px}.cip small{opacity:.8}
+.anahtar{display:flex;align-items:center;gap:12px;background:var(--yuzey);border-radius:12px;padding:10px 14px;min-height:52px;cursor:pointer}.anahtar span{flex:1;font-weight:500}
+.anahtar input{appearance:none;width:50px;height:30px;min-height:0;padding:0;border:0;border-radius:15px;background:#b9c6ce;position:relative;flex:none;transition:background-color .25s;cursor:pointer}.anahtar input::after{content:"";position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .25s var(--egri)}.anahtar input:checked{background:var(--vurgu)}.anahtar input:checked::after{transform:translateX(20px)}
+.detay{display:grid;gap:20px}.detay .bil{white-space:pre-wrap}.detay>h3{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.015em}
+.tablo{margin:0}.tablo div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:12px 14px;position:relative}.tablo div+div::before{content:"";position:absolute;left:14px;right:0;top:0;border-top:1px solid var(--cizgi)}.tablo dt{color:var(--soft)}.tablo dd{margin:0}
+.not{display:flex;gap:8px;align-items:flex-start;padding:12px 14px;border-bottom:1px solid var(--cizgi)}.not p{white-space:pre-wrap}.not .sil{min-height:32px;padding:2px 6px;background:none;font-size:14px}.notyaz{display:flex;gap:8px;padding:10px}.notyaz input{flex:1;background:var(--zemin)}
+.fotosec{display:flex;gap:14px;align-items:center}input[type=file]{padding:6px;color:var(--soft);font-size:14px!important}input[type=file]::file-selector-button{font:inherit;font-weight:600;color:var(--ink);background:var(--yuzey2);border:0;border-radius:8px;min-height:32px;padding:0 12px;margin-right:10px;cursor:pointer}
+.galeri{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px}.galeri button{flex:none;padding:0;width:72px;background:none;font-size:12px;font-weight:500;line-height:1.2;border-radius:14px;align-self:start}.galeri img{display:block;width:72px;height:72px;border-radius:14px;object-fit:cover;margin-bottom:4px}.galeri [aria-pressed=true] img{outline:3px solid var(--vurgu);outline-offset:-3px}
+
+.yok{display:grid;gap:8px;padding:12px 14px}.yok .secim label{font-size:14px;padding:4px}
+.madde{background:var(--yuzey);border-radius:18px;padding:14px;display:grid;gap:12px}.madde>input{font-weight:600}.madde input,.madde textarea{background:var(--zemin)}
+.karar{border-left:3px solid var(--vurgu);padding-left:12px;display:grid;gap:8px}.karar textarea{min-height:64px}.karar summary{min-height:44px;display:flex;align-items:center;color:var(--vurgu);font-weight:600;cursor:pointer}.karar .cip{background:var(--zemin)}.karar .cip:has(:checked){background:var(--vurgu)}
+.oku h3{font-size:17px;margin-bottom:4px}.oku li+li{border-top:1px solid var(--cizgi)}.oku>li{padding:14px;display:grid;grid-template-columns:26px 1fr}.oku .no{font-weight:700;color:var(--vurgu);font-variant-numeric:tabular-nums}.oku p{white-space:pre-wrap}.oku ul{margin-top:8px;display:grid;gap:10px}.oku ul li{border:0;border-left:3px solid var(--vurgu);padding-left:10px}
+.altbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+#msg{position:fixed;inset:auto 16px calc(84px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:min(440px,calc(100vw - 32px));background:#0a2438;color:#fff;border-radius:14px;padding:13px 18px;font-weight:500;font-size:15px;z-index:20;animation:gir .3s var(--egri)}
+
+@media(min-width:760px){
+#ust::before{border-bottom:1px solid var(--cizgi)}#ust .in{height:64px}nav{position:static;display:flex;gap:2px;background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav button{font-size:15px;padding:8px 14px;min-height:44px;display:block}nav svg{display:none}nav [aria-current=page]{background:var(--vurguAcik)}
+main{padding-block:34px 80px}.baslik{margin-bottom:26px}
+.tkv{grid-template-columns:400px 1fr;gap:34px}.sirada{padding:28px}.sirada .ad{font-size:30px}
+.yonetim{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.kisi:first-child:nth-last-child(odd){grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;align-items:start}
+dialog{width:560px;margin:auto;border-radius:24px;max-height:calc(100dvh - 64px);padding-inline:22px}dialog.tam{width:760px;height:calc(100dvh - 64px)}.dust{margin-inline:-22px;padding:12px 14px}@keyframes yuksel{from{transform:translateY(24px);opacity:0}}
+#msg{bottom:28px}.dust::before{display:none}.dust{touch-action:auto}}
+@media(prefers-reduced-transparency:reduce){#ust::before,nav{background:var(--zemin);backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--cizgi:var(--soft)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}}
+
+/* Beyaz zemin, ince mavi çizgiler */
+#ust::before{border-bottom:1px solid var(--cizgi)}
+svg{stroke-width:1.400}nav [aria-current=page] svg{stroke-width:1.700}
+button{font-weight:500}
+.ana{background:var(--yuzey);color:var(--vurgu);box-shadow:inset 0 0 0 1px var(--vurgu)}
+.altbar .ana{background:var(--vurgu);color:var(--vurguUst)}
+.altbar button:not(.ana),.madde button:not(.duz),.bos button:not(.ana){background:var(--yuzey);box-shadow:inset 0 0 0 1px var(--cizgi)}
+.grup,.bos,.ay,.madde,.anahtar{border:1px solid var(--cizgi)}
+.satir+.satir::before{right:14px}
+.secim{background:none;border:1px solid var(--cizgi);padding:2px}
+.secim button,.secim label{font-weight:500;color:var(--soft)}
+.secim [aria-pressed=true],.secim label:has(:checked){background:var(--vurguAcik);color:var(--vurgu);box-shadow:inset 0 0 0 1px var(--ince)}
+.tik i{width:24px;height:24px;border-width:1.500px;border-color:#6f93a8}
+.yuz{border:1px solid var(--ince);font-weight:600}img.yuz{border:0}
+.cip{box-shadow:inset 0 0 0 1px var(--cizgi)}
+.cip:has(:checked),.karar .cip:has(:checked){background:var(--vurguAcik);color:var(--vurgu);box-shadow:inset 0 0 0 1.500px var(--vurgu)}
+.karar,.oku ul li{border-left:1px solid var(--vurgu)!important}
+.gunler [aria-pressed=true] b{background:var(--vurguAcik);color:var(--vurgu)!important;box-shadow:inset 0 0 0 1px var(--vurgu);font-weight:600}
+.gunk b{font-weight:500;color:var(--vurgu)}
+.prog{height:3px}.oku .no{font-weight:500}
+.sirada{background:var(--yuzey);color:var(--ink);border:1px solid var(--ince)}
+.sirada b{color:var(--vurgu);font-weight:500}.sirada .ad{font-weight:600}.sirada .alt{color:var(--soft)}
+.sirada>svg{fill:none;stroke:#6ab8c9;stroke-width:.700;opacity:.75}
+dialog{border-top:1px solid var(--ince)}dialog::backdrop{background:#0a243833}
+#msg{background:var(--yuzey);color:var(--ink);border:1px solid var(--ince);box-shadow:0 8px 28px #1b5e8726}
+.kisi{background:none;aspect-ratio:auto!important;place-items:normal;overflow:visible;border-radius:0;display:block;color:var(--ink);text-align:start}
+.kisi .foto{width:100%;position:relative;inset:auto;display:grid;place-items:center;aspect-ratio:1;padding:0;border-radius:18px;overflow:hidden;background:var(--vurguAcik);color:var(--vurgu);font-size:38px;font-weight:500;box-shadow:inset 0 0 0 1px var(--ince)}
+.kisi .ad{position:static;display:block;background:none;color:var(--ink);padding:10px 2px 0;font-weight:600}.kisi .ad small{color:var(--vurgu);font-weight:400}
+.kisi:first-child:nth-last-child(odd){grid-column:auto;grid-row:auto}
+@media(min-width:760px){nav [aria-current=page]{background:none;border-radius:0;box-shadow:inset 0 -1.500px var(--vurgu)}dialog{border:1px solid var(--ince)}}
+.dust h2{font-size:16px;max-width:none}.dust{grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr)}
+@media(max-width:759px){.sirada>svg{height:124px;width:108px;top:-12px;right:-10px}}
+.yonetim{align-items:start;row-gap:20px}
+.cift{display:flex;width:100%;align-items:center;justify-content:space-between;padding:0}
+
+/* Telefonda daha derli toplu ölçüler. Giriş kutuları 16px kalır, yoksa iPhone sayfayı büyütür. */
+@media(max-width:759px){
+body{font-size:15px}h1{font-size:25px}h2{font-size:17px}h3{font-size:15px}
+.soft,.ip{font-size:13px}button{font-size:15px}
+#ust .in{height:50px}.marka{font-size:16px}.marka svg{height:27px;width:24px}.hesap .yuz{width:29px;height:29px;font-size:11px}
+main{padding-block:10px calc(92px + env(safe-area-inset-bottom))}.baslik{margin-bottom:14px;align-items:center}.baslik p{font-size:14px;margin-top:2px}
+nav{padding:3px 4px calc(3px + env(safe-area-inset-bottom))}nav button{min-height:46px;font-size:10.500px;padding:3px 0}nav svg{width:22px;height:22px}
+#ekle button,.secim button,.secim label{position:relative;min-height:36px;font-size:14px}#ekle button{padding:6px 14px;border-radius:10px}
+#ekle button::after,.secim button::after,.secim label::after{content:"";position:absolute;inset:-4px 0}
+.bar{margin-bottom:14px}.bolum{margin-bottom:18px}.bolum>h2{margin-bottom:7px}.bolum>h2 span{font-size:14px}
+.sirada{padding:14px 16px;border-radius:16px;margin-bottom:16px}.sirada b,.sirada .alt{font-size:13px}.sirada .ad{font-size:18px;margin:8px 0 2px}.sirada>svg{height:96px;width:84px}
+.satir{min-height:50px;padding-block:7px}.gorev{padding-block:0}.gorev .ac{min-height:50px;padding:7px 0}.tik{margin-top:3px}.tik i{width:21px;height:21px}.tik[aria-checked=true] i::after{width:5px;height:10px}.tik.devam i::after{width:9px;height:9px}
+.yuz{width:28px;height:28px;font-size:11px}.yuz.b{width:36px;height:36px;font-size:13px}.yuz.x{width:68px;height:68px;font-size:21px}
+.ay{border-radius:16px;padding:8px 8px 10px}.gunler button{min-height:44px;padding-top:3px;font-size:14px}.gunler button b{width:28px;height:28px}.ack{font-size:12px}
+.gunk{font-size:12px}.gunk b{font-size:21px}.bos{border-radius:16px;padding:18px 16px}
+.yonetim{gap:14px 10px;margin-bottom:18px}.kisi .foto{aspect-ratio:4/3;border-radius:14px;font-size:28px}.kisi .ad{font-size:14px;padding-top:6px}.kisi .ad small{font-size:13px}
+form{gap:14px}dialog label.al,fieldset,legend{font-size:14px}.detay{gap:15px}.detay>h3{font-size:19px}.tablo div{padding:9px 14px}.cip{font-size:14px}.oku h3{font-size:15px}
+#msg{font-size:14px;padding:10px 15px;bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+
+/* Geçişler */
+:root{--cik:cubic-bezier(.23,1,.32,1)}
+button{transition:transform .16s var(--cik),background-color .18s ease,color .18s ease,opacity .18s ease}
+nav button{transition:transform .16s var(--cik),background-color .2s ease,color .2s ease}
+#msg{animation-duration:.4s}
+.bitti h3{text-decoration:none}.bitti h3 span{background:linear-gradient(currentColor,currentColor) 0 56%/100% 1.5px no-repeat}
+@media(forced-colors:active){.bitti h3{text-decoration:line-through}}
+.simdi h3{animation:solar .28s ease}.simdi h3 span{animation:cizgi .28s var(--cik)}
+.simdi .tik i{animation:tikla .26s var(--cik)}.simdi .tik i::after{animation:imle .2s .06s var(--cik) backwards}
+@keyframes solar{from{color:var(--ink)}}@keyframes cizgi{from{background-size:0 1.5px}}
+@keyframes tikla{from{background-color:transparent;transform:scale(.88)}}@keyframes imle{from{opacity:0;scale:.7}}
+.secim{isolation:isolate}.secim button{position:relative}.secim button[aria-pressed=true]{background:none;box-shadow:none}
+.secim button[aria-pressed=true]::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--vurguAcik);box-shadow:inset 0 0 0 1px var(--ince)}
+.bitenler{margin-top:18px}.bitenler svg{transition:transform .26s var(--cik)}.bitenler [aria-expanded=true]>svg{transform:rotate(90deg)}
+.acilir{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .26s var(--cik),visibility 0s .26s}
+.acilir.acik{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.acilir>div{min-height:0;overflow:hidden}.acilir .satir:first-child::before{content:"";position:absolute;top:0;right:14px;left:var(--girinti);border-top:1px solid var(--cizgi)}
+@media(prefers-reduced-motion:reduce){*,::before,::after,::backdrop{animation:none!important;transition:none!important}}
+
+/* Açılış */
+#acilis{position:fixed;inset:0;z-index:1000;background:#fff;overflow:hidden;touch-action:none}
+#acilis canvas{display:block;width:100%;height:100%}
+#acilis.cik{background:none;pointer-events:none}
+#acilis span{position:absolute;left:0;right:0;text-align:center;font-size:clamp(38px,11vw,56px);line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--amblem);animation:adGel .9s 1.15s cubic-bezier(.23,1,.32,1) both;transition:opacity .28s ease-out}
+#acilis.cik span{opacity:0;animation:none}
+@keyframes adGel{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+#acilis.sade span{animation:none}#acilis.sade{transition:opacity .28s ease-out}#acilis.sade.cik{opacity:0;background:#fff}
+
+/* Giriş (logolu adres) */
+.girisek{min-height:calc(100svh - 190px);display:grid;align-content:center;justify-items:center;text-align:center}
+.girisek svg{width:104px;height:120px}.girisek h2{font-size:27px;margin-top:18px}.girisek p{color:var(--soft);margin:6px 0 24px;max-width:30ch}
+.girisek .ana{background:var(--vurgu);color:var(--vurguUst);box-shadow:none;min-height:48px;width:min(280px,100%)}.girisek .kucuk{font-size:13px;margin:20px 0 0}
+
 </style>
 </head>
 <body>
-<main>
-<img src="logo-180.png" alt="">
-<h1>EconFin</h1>
-<p>Telefonunun ana ekranına ekle, uygulama gibi açılsın.</p>
-<ol id="ios"><li>Bu sayfadayken Safari'de Paylaş düğmesine dokun.</li><li>"Ana Ekrana Ekle"yi seç.</li><li>Önizlemede bu logo görünüyorsa "Ekle"ye dokun.</li></ol>
-<ol id="android" hidden><li>Chrome'da sağ üstteki üç noktaya dokun.</li><li>"Ana ekrana ekle"yi seç.</li><li>"Ekle"ye dokun.</li></ol>
-<a id="git">Uygulamayı aç</a>
-</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="amblemA" fill-rule="nonzero">
+<path d="M99.3 9.02C99.29 20.55 99.29 32.09 99.29 43.62C99.28 51.39 99.21 59.16 99.31 66.92C99.36 70.81 99.18 74.65 98.19 78.43C98.05 78.95 97.92 79.41 98.75 79.28C99.48 79.17 99.25 79.73 99.26 80.06C99.29 81.76 99.28 83.46 99.29 85.17C98.72 94.3 95.46 102.36 89.64 109.4C89.4 109.69 89.23 110.1 88.77 110.14C88.21 109.54 88.4 108.79 88.4 108.1C88.39 92.52 88.39 76.94 88.39 61.36C88.39 58.62 88.39 55.89 88.39 53.15C88.38 52.77 88.48 52.36 88.26 51.98C87.79 52.21 87.64 52.7 87.41 53.09C83.85 59.17 79.39 64.5 74.04 69.07C72.88 70.06 72.39 71.13 72.4 72.66C72.45 87.02 72.43 101.36 72.43 115.71C72.43 116.27 72.45 116.83 72.4 117.38C72.3 118.47 71.67 119.21 70.68 119.37C69.67 119.53 69.02 119 68.54 118.2C68.39 117.96 68.3 117.7 68.23 117.43C68.12 116.76 68.16 116.08 68.16 115.41C68.16 102.13 68.16 88.86 68.15 75.58C68.15 75.08 68.29 74.54 67.94 74.09C67.48 73.93 67.19 74.27 66.88 74.48C62.68 77.12 58.29 79.36 53.63 81.06C53.17 81.23 52.61 81.32 52.43 81.92C52.35 82.48 52.39 83.03 52.39 83.59C52.38 94.78 52.39 105.98 52.38 117.17C52.38 117.8 52.41 118.44 52.34 119.07C52.15 120.12 51.79 121.07 50.67 121.5C50.34 121.61 50 121.62 49.66 121.52C48.78 121.14 48.19 120.51 47.95 119.57C47.87 118.86 47.9 118.14 47.9 117.43C47.9 106.52 47.9 95.62 47.89 84.71C47.88 84.17 48.16 83.48 47.42 83.14C44.66 83.68 42.27 85.02 40.13 86.75C35.08 90.84 32.26 96.09 32.12 102.66C32.08 104.87 31.95 107.07 31.97 109.29C31.98 110.17 31.74 110.95 30.89 111.38C29.97 111.84 29.1 111.67 28.33 111.04C27.01 109.94 25.95 108.59 24.88 107.27C20.09 101.35 17.12 94.61 15.88 87.09C15.62 85.56 15.48 84.04 15.48 82.48C15.5 75.43 15.5 68.38 15.48 61.32C15.48 60.52 15.53 59.74 15.77 58.98C15.77 57.25 15.76 55.53 15.76 53.81C15.23 52.43 15.32 51.06 15.76 49.69C15.78 41.8 15.8 33.91 15.81 26.03C15.82 20.68 15.84 15.32 15.8 9.97C15.79 8.98 16.11 8.78 17.03 8.85C34.75 10.19 49.26 22.69 53.12 39.99C53.74 42.74 54.09 45.54 53.96 48.36C53.91 49.5 54.32 49.78 55.39 49.71C56.85 49.63 58.33 49.61 59.79 49.72C60.96 49.81 61.13 49.34 61.13 48.31C61.19 39.92 63.53 32.21 68.52 25.44C75.93 15.39 85.9 9.82 98.41 8.88C98.71 8.85 99.04 8.72 99.3 9.02"/>
+<path d="M57.67 32.83C57.15 32.26 57.14 31.64 56.96 31.09C54.22 22.81 49.59 15.8 42.8 10.28C41.93 9.57 41.98 9.11 42.54 8.26C49.78 -2.86 66.02 -2.73 72.81 8.52C73.13 9.05 73.41 9.43 72.71 10C65.34 15.99 60.35 23.58 57.67 32.83"/>
+</g>
+<g id="amblemB" fill-rule="nonzero">
+<path d="M53.48 139.18C51.72 138.55 49.85 138.6 48.04 138.25C43.16 137.31 38.5 135.74 33.93 133.52C34.35 133.33 34.61 133.5 34.87 133.61C42.18 136.58 49.82 137.71 57.61 136.95C76.79 135.06 90.96 125.46 99.91 108.42C103.34 101.89 105.05 94.84 105.26 87.44C105.35 84.31 105.21 81.2 104.78 78.1C104.67 77.29 104.37 77.16 103.7 77.46C103.66 77.48 103.62 77.49 103.59 77.5C102.29 78 100.68 78.18 99.79 79.07C98.91 79.97 99.63 81.63 99.5 82.95C99.42 83.68 99.62 84.45 99.29 85.17C98.82 84.79 98.88 84.25 98.87 83.74C98.84 82.79 98.87 81.84 98.85 80.89C98.84 80.5 98.92 80.02 98.56 79.78C97.67 79.2 97.75 78.38 97.98 77.55C98.86 74.26 98.89 70.91 98.88 67.54C98.83 48.78 98.86 30.02 98.87 11.27C98.87 10.51 98.63 9.67 99.3 9.02C99.67 9.47 99.48 10.01 99.48 10.5C99.49 30.13 99.49 49.76 99.5 69.39C99.5 69.81 99.5 70.23 99.5 70.66C99.56 70.66 99.62 70.68 99.68 70.68C100.09 68.69 100.5 66.7 100.89 64.7C101.78 60.17 102.66 55.63 103.54 51.09C103.56 50.97 103.57 50.85 103.62 50.75C103.79 50.44 103.67 49.91 104.07 49.84C104.55 49.76 104.66 50.29 104.84 50.61C109.19 58.26 113.52 65.92 117.86 73.57C118.25 74.26 118.66 74.94 119.02 75.64C119.17 75.93 119.6 76.19 119.33 76.58C119.05 76.98 118.6 76.81 118.22 76.78C116.52 76.65 114.82 76.51 113.13 76.34C112.25 76.24 112.04 76.55 112.17 77.41C113.04 83.13 112.86 88.84 111.8 94.52C109.62 106.13 104.28 116.08 95.7 124.2C86.99 132.44 76.62 137.28 64.69 138.76C63.9 138.86 63.03 138.7 62.3 139.18L61.58 139.18C61.13 138.93 60.64 139.12 60.18 139.06C59.77 139.12 59.34 138.93 58.96 139.18L57.29 139.18C56.82 138.93 56.32 139.12 55.84 139.06C55.29 139.12 54.73 138.92 54.19 139.18Z"/>
+<path d="M15.76 49.69C15.76 51.06 15.76 52.43 15.76 53.8C13.84 56.06 12.56 58.7 11.35 61.36C8.11 68.5 6.73 76 7.27 83.8C8.21 97.18 13.7 108.39 23.9 117.21C31.05 123.39 39.34 127.22 48.71 128.37C62.59 130.07 75.12 126.61 85.9 117.62C94.75 110.24 100.18 100.77 102.37 89.47C102.93 89.57 102.62 89.94 102.61 90.22C101.99 96.61 100.09 102.63 96.96 108.21C89.19 122.1 77.52 130.93 61.83 133.82C45.87 136.77 31.52 132.84 19.17 122.2C9.95 114.24 4.59 104.09 2.54 92.15C2.22 90.32 2.15 88.45 1.97 86.61C1.97 85.01 1.97 83.42 1.97 81.83C2.7 70.01 6.9 59.61 14.76 50.7C15.07 50.35 15.43 50.03 15.76 49.69"/>
+<path d="M50.57 121.29C51.43 120.95 51.8 120.22 52.03 119.39C52.34 119.05 52.16 118.64 52.16 118.27C52.17 106.51 52.17 94.75 52.17 83C52.17 82.44 52.2 81.89 52.22 81.34C54.66 80.29 57.16 79.42 59.55 78.25C62.4 76.86 65.1 75.21 67.79 73.55C68.14 73.61 68.39 73.75 68.37 74.16C68.36 74.48 68.37 74.8 68.37 75.11C68.37 88.87 68.37 102.62 68.38 116.37C68.38 116.75 68.21 117.16 68.52 117.5C69.17 118.93 69.88 119.37 70.92 119C71.78 118.69 72.13 118.06 72.12 117.16C72.11 115.46 72.12 113.75 72.12 112.05C72.12 98.56 72.12 85.08 72.1 71.6C72.1 70.68 72.38 70.04 73.08 69.45C79 64.46 83.89 58.62 87.7 51.89C87.82 51.69 87.93 51.48 88.07 51.28C88.18 51.12 88.31 50.95 88.54 51C88.78 51.07 88.77 51.29 88.79 51.49C88.8 51.64 88.79 51.8 88.79 51.96C88.79 71.36 88.77 90.75 88.77 110.14C88.21 111.5 86.96 112.2 85.92 113.09C80.38 117.81 74.41 121.82 67.31 123.84C51.95 128.19 38 125.36 25.64 115.3C17.36 108.56 12.38 99.72 10.43 89.27C8.51 78.95 10.2 69.12 15.18 59.86C15.34 59.55 15.57 59.27 15.77 58.98C15.78 66.59 15.73 74.2 15.82 81.8C15.94 91.7 19.52 100.31 25.82 107.86C26.63 108.83 27.54 109.72 28.41 110.64C29.04 111.31 29.78 111.59 30.66 111.19C31.56 110.77 31.64 109.99 31.67 109.1C31.79 105.16 31.3 101.17 32.55 97.33C34.95 89.96 39.75 84.99 47.28 82.79C47.83 82.82 48.17 83 48.12 83.65C48.07 84.28 48.11 84.91 48.11 85.55C48.11 96.58 48.11 107.62 48.12 118.66C48.12 119.07 47.95 119.53 48.29 119.9C48.61 120.52 49.08 121 49.71 121.29C50.12 121.53 50.18 121.53 50.57 121.29"/>
+</g>
+<g id="yazi" fill-rule="nonzero">
+<path d="M260.86 82.95C259.7 84.79 258.54 86.62 257.36 88.45C256.54 89.72 254.23 89.71 253.4 88.42C252.23 86.6 251.07 84.77 249.86 82.87C249.55 83.28 249.66 83.64 249.66 83.96C249.65 88.8 249.64 93.64 249.67 98.48C249.68 99.38 249.48 99.8 248.49 99.71C247.55 99.62 246.58 99.63 245.64 99.71C244.64 99.79 244.43 99.36 244.44 98.46C244.48 94.7 244.45 90.93 244.45 87.16C244.45 83.12 244.48 79.07 244.44 75.03C244.43 74.09 244.7 73.84 245.69 73.7C248.57 73.27 250.42 74.25 251.68 76.93C252.58 78.85 253.95 80.54 255.11 82.34C255.16 82.41 255.22 82.45 255.28 82.52C255.69 82.53 255.75 82.14 255.9 81.91C257.51 79.45 259.12 77 260.69 74.53C261.05 73.97 261.44 73.69 262.13 73.73C263.12 73.79 264.12 73.8 265.11 73.73C266.06 73.66 266.33 73.98 266.32 74.93C266.28 80.05 266.3 85.16 266.3 90.28C266.3 93.05 266.28 95.83 266.32 98.61C266.33 99.43 266.09 99.76 265.24 99.7C264.25 99.64 263.25 99.63 262.26 99.71C261.27 99.79 261.06 99.37 261.07 98.46C261.11 93.63 261.09 88.79 261.09 83.95L261.09 83.02C261.01 83 260.93 82.98 260.86 82.95"/>
+<path d="M427.53 89.71C427.53 86.12 427.54 82.52 427.53 78.93C427.53 77.55 427.54 76.16 427.51 74.77C427.49 74.03 427.73 73.68 428.54 73.73C429.53 73.79 430.53 73.81 431.52 73.73C432.48 73.65 432.73 74 432.73 74.93C432.69 80.32 432.71 85.71 432.71 91.11C432.71 93.61 432.68 96.11 432.72 98.6C432.73 99.41 432.48 99.61 431.66 99.73C428.85 100.16 427.14 99.2 425.8 96.57C423.68 92.45 421.08 88.59 418.69 84.62C418.49 84.3 418.28 83.98 417.88 83.35C417.88 84.46 417.88 85.22 417.89 85.99C417.89 90.16 417.89 94.32 417.94 98.48C417.95 99.39 417.74 99.8 416.75 99.71C415.8 99.62 414.84 99.62 413.89 99.71C412.89 99.79 412.7 99.36 412.7 98.46C412.74 94.54 412.72 90.61 412.72 86.68C412.72 82.8 412.74 78.91 412.7 75.03C412.69 74.08 412.98 73.84 413.96 73.7C416.72 73.3 418.3 74.3 419.62 76.8C421.96 81.24 424.72 85.46 427.3 89.77Z"/>
+<path d="M378.24 89.79C378.24 88.28 378.25 86.84 378.24 85.39C378.22 81.98 378.25 78.57 378.15 75.16C378.12 73.97 378.54 73.62 379.65 73.73C380.56 73.81 381.48 73.78 382.39 73.73C383.09 73.7 383.39 73.91 383.38 74.66C383.36 82.71 383.37 90.76 383.38 98.81C383.38 99.48 383.12 99.68 382.47 99.7C378.56 99.88 378.56 99.89 376.55 96.55C373.96 92.25 371.36 87.95 368.73 83.58C368.43 83.97 368.55 84.33 368.55 84.65C368.56 89.25 368.54 93.85 368.61 98.45C368.62 99.45 368.32 99.79 367.33 99.71C366.38 99.63 365.42 99.64 364.47 99.7C363.63 99.76 363.36 99.43 363.37 98.61C363.41 96.27 363.38 93.93 363.38 91.59C363.38 86.12 363.41 80.65 363.36 75.18C363.35 74.02 363.73 73.84 364.83 73.69C367.47 73.34 368.96 74.31 370.2 76.68C372.39 80.84 374.98 84.8 377.41 88.84C377.61 89.15 377.69 89.57 378.24 89.79"/>
+<path d="M212.09 89.71C212.09 86.15 212.09 82.6 212.08 79.05C212.08 77.62 212.09 76.2 212.05 74.77C212.04 74.02 212.29 73.69 213.09 73.73C214.08 73.79 215.08 73.81 216.07 73.73C217.03 73.65 217.28 74 217.27 74.93C217.23 80.57 217.25 86.2 217.25 91.83C217.25 94.09 217.22 96.35 217.27 98.61C217.28 99.42 217.02 99.61 216.2 99.73C213.39 100.16 211.69 99.19 210.34 96.56C208.23 92.45 205.62 88.59 203.23 84.62C203.04 84.29 202.82 83.98 202.43 83.35C202.43 84.9 202.43 86.1 202.43 87.3C202.44 91.07 202.43 94.84 202.48 98.61C202.49 99.41 202.28 99.77 201.41 99.7C200.62 99.64 199.82 99.69 199.03 99.69C197.26 99.69 197.26 99.69 197.26 97.98C197.26 93.62 197.26 89.26 197.26 84.89C197.26 81.61 197.29 78.31 197.25 75.02C197.23 74.07 197.53 73.84 198.51 73.7C201.27 73.3 202.85 74.3 204.17 76.81C206.5 81.25 209.27 85.46 211.85 89.77C211.93 89.75 212 89.73 212.09 89.71"/>
+<path d="M571.84 86.27C575.06 88.04 575.85 90.8 575.3 94.1C574.93 96.35 573.54 97.84 571.49 98.76C570.13 99.37 568.7 99.66 567.22 99.67C564.08 99.7 560.95 99.66 557.81 99.71C556.91 99.72 556.66 99.41 556.66 98.55C556.68 90.66 556.67 82.78 556.68 74.89C556.68 74.36 556.55 73.72 557.45 73.75C561.33 73.86 565.23 73.44 569.09 73.98C574.45 74.73 575.61 78.71 574.89 82.58C574.58 84.27 573.43 85.41 571.84 86.27"/>
+<path d="M221.3 86.98C221.3 85.36 221.29 84.01 221.31 82.66C221.37 77.57 224.82 73.91 229.92 73.54C231.72 73.41 233.5 73.55 235.18 74.25C238.34 75.55 240.22 77.91 240.59 81.31C240.94 84.62 240.88 87.97 240.66 91.28C240.34 96.17 237.49 99.08 232.65 99.84C227.36 100.66 222.62 97.75 221.57 92.98C221.11 90.91 221.37 88.8 221.3 86.98"/>
+<path d="M193.26 86.73C193.26 88.27 193.38 89.83 193.23 91.36C192.8 96.19 190.06 99.06 185.26 99.83C180.64 100.57 176.36 98.45 174.67 94.59C174.23 93.6 173.95 92.55 173.93 91.49C173.88 88.29 173.73 85.07 173.95 81.87C174.26 77.27 177.17 74.38 181.86 73.61C186.79 72.8 191.28 75.2 192.76 79.43C193.17 80.6 193.29 81.82 193.31 83.05C193.33 84.27 193.31 85.5 193.31 86.73C193.29 86.73 193.28 86.73 193.26 86.73"/>
+<path d="M398.05 73.75C401.31 73.75 401.32 73.75 402.31 76.87C404.56 83.95 406.8 91.03 409.05 98.11C409.55 99.69 409.54 99.69 407.84 99.69C406.8 99.69 405.77 99.66 404.74 99.7C404.16 99.72 403.87 99.5 403.72 98.95C403.56 98.34 403.26 97.76 403.17 97.14C402.99 95.95 402.43 95.55 401.19 95.61C398.93 95.73 396.66 95.67 394.4 95.63C393.66 95.62 393.27 95.78 393.07 96.57C392.82 97.6 392.81 98.94 392.01 99.51C391.21 100.09 389.93 99.67 388.87 99.68C386.56 99.71 386.57 99.69 387.24 97.55C389.61 90.1 391.99 82.64 394.31 75.17C394.64 74.1 395.08 73.54 396.27 73.73C396.85 73.82 397.46 73.75 398.05 73.75"/>
+<path d="M471.78 84.66C472.37 83.93 472.95 83.2 473.53 82.48C475.66 79.81 477.79 77.15 479.89 74.46C480.3 73.94 480.72 73.71 481.39 73.73C482.66 73.78 483.93 73.74 485.2 73.75C485.46 73.75 485.8 73.62 485.97 73.9C486.18 74.25 485.84 74.48 485.66 74.72C483.25 77.86 480.84 81.01 478.38 84.11C477.82 84.82 477.77 85.29 478.26 86.05C480.89 90.2 483.46 94.38 486.05 98.56C486.22 98.85 486.6 99.14 486.39 99.5C486.19 99.87 485.74 99.68 485.41 99.68C483.94 99.68 482.27 100.07 481.07 99.5C479.85 98.93 479.41 97.18 478.63 95.95C477.22 93.7 475.84 91.43 474.45 89.18C474.35 89.02 474.21 88.88 474.04 88.68C473.28 89.63 472.57 90.53 471.84 91.41C471.53 91.79 471.54 92.21 471.54 92.64C471.55 94.63 471.52 96.61 471.56 98.59C471.58 99.38 471.39 99.76 470.51 99.71C469.48 99.64 468.44 99.64 467.41 99.7C466.55 99.75 466.32 99.39 466.33 98.59C466.36 95.18 466.34 91.77 466.34 88.37C466.34 83.97 466.38 79.57 466.32 75.17C466.3 74 466.68 73.62 467.81 73.73C468.71 73.82 469.64 73.79 470.55 73.73C471.35 73.68 471.57 74 471.56 74.76C471.53 78.01 471.55 81.26 471.55 84.51C471.62 84.56 471.7 84.61 471.78 84.66"/>
+<path d="M157.9 84.65C159.4 82.77 160.9 80.89 162.39 79.02C163.61 77.5 164.83 75.98 166.02 74.45C166.38 73.97 166.77 73.71 167.4 73.73C168.71 73.78 170.02 73.74 171.33 73.75C171.59 73.75 171.93 73.62 172.09 73.91C172.28 74.27 171.95 74.5 171.76 74.73C169.32 77.91 166.89 81.09 164.4 84.23C163.89 84.87 163.9 85.3 164.32 85.97C166.95 90.12 169.53 94.3 172.11 98.48C172.3 98.79 172.73 99.11 172.5 99.52C172.3 99.86 171.84 99.68 171.5 99.68C170.04 99.68 168.36 100.07 167.16 99.49C165.96 98.91 165.51 97.16 164.73 95.93C163.28 93.61 161.86 91.28 160.43 88.95C160.39 88.89 160.31 88.86 160.16 88.74C158.84 90.3 157.27 91.65 157.62 94.1C157.83 95.61 157.63 97.18 157.67 98.73C157.69 99.44 157.46 99.74 156.72 99.7C155.81 99.65 154.89 99.61 153.98 99.71C152.79 99.84 152.4 99.46 152.43 98.21C152.5 93.7 152.46 89.18 152.46 84.66C152.46 81.45 152.48 78.24 152.44 75.03C152.43 74.08 152.66 73.63 153.71 73.73C154.61 73.81 155.54 73.82 156.44 73.73C157.49 73.62 157.69 74.08 157.68 75.02C157.62 78.19 157.66 81.35 157.66 84.52C157.74 84.56 157.82 84.61 157.9 84.65"/>
+<path d="M438.68 90.93C439 90.93 439.32 90.96 439.64 90.93C440.71 90.79 441.34 91.02 441.29 92.34C441.26 93.4 442.04 94.16 442.94 94.66C444.62 95.59 446.43 95.69 448.24 95.12C449.25 94.81 449.9 94.06 450.07 92.98C450.24 91.85 449.7 91.06 448.78 90.5C447.35 89.63 445.73 89.18 444.2 88.55C443.06 88.09 441.9 87.67 440.8 87.13C437.71 85.62 436.24 83.19 436.52 80.13C436.78 77.12 438.81 74.84 442.11 73.95C445.12 73.14 448.11 73.3 450.91 74.73C453.59 76.11 455.07 78.3 455.12 81.39C455.14 82.25 454.82 82.53 454.02 82.47C453.46 82.43 452.91 82.47 452.35 82.46C451.68 82.45 450.94 82.57 450.36 82.34C449.68 82.07 450.07 81.2 449.84 80.63C449.41 79.63 448.73 78.9 447.74 78.47C446.46 77.9 445.12 77.85 443.78 78.17C442.61 78.45 441.78 79.13 441.62 80.4C441.47 81.63 442.09 82.45 443.1 83.02C444.35 83.72 445.73 84.12 447.05 84.66C448.48 85.23 449.95 85.73 451.33 86.42C453.85 87.69 455.41 89.64 455.31 92.63C455.21 95.63 453.78 97.79 451.04 98.93C447.51 100.4 443.9 100.36 440.4 98.82C437.61 97.58 436.2 95.34 436.14 92.25C436.11 91.18 436.46 90.79 437.49 90.93C437.88 90.98 438.29 90.93 438.68 90.93"/>
+<path d="M131 86.71C131 82.79 131.03 78.86 130.99 74.94C130.98 74 131.27 73.72 132.21 73.73C137.38 73.77 142.54 73.77 147.7 73.73C148.66 73.71 148.92 74 148.92 74.93C148.91 78.24 148.95 78.24 145.63 78.24C142.85 78.24 140.07 78.28 137.29 78.21C136.36 78.2 136.14 78.5 136.19 79.36C136.26 80.75 136.24 82.14 136.19 83.53C136.16 84.25 136.39 84.48 137.13 84.47C139.31 84.43 141.5 84.49 143.68 84.44C144.52 84.42 144.77 84.68 144.78 85.52C144.81 88.95 144.84 88.95 141.38 88.95C139.95 88.95 138.52 88.98 137.09 88.94C136.44 88.92 136.17 89.09 136.19 89.79C136.24 91.26 136.26 92.73 136.19 94.19C136.14 95.1 136.52 95.21 137.29 95.2C140.67 95.17 144.05 95.23 147.42 95.17C148.53 95.14 148.95 95.4 148.93 96.6C148.86 99.69 148.91 99.69 145.8 99.69C141.27 99.69 136.74 99.66 132.21 99.71C131.27 99.72 130.98 99.43 130.99 98.49C131.03 94.57 131 90.64 131 86.71"/>
+<path d="M533.42 83.36C533.42 80.55 533.45 77.73 533.4 74.92C533.38 73.96 533.68 73.64 534.62 73.73C535.45 73.81 536.3 73.81 537.12 73.73C538.25 73.62 538.62 73.98 538.61 75.15C538.54 80.15 538.58 85.14 538.58 90.14C538.58 90.54 538.57 90.94 538.6 91.33C538.82 94.02 540.48 95.5 543.16 95.42C545.59 95.36 547.24 93.7 547.26 91.11C547.31 85.8 547.31 80.48 547.26 75.17C547.24 74.02 547.56 73.61 548.71 73.73C549.57 73.82 550.46 73.8 551.33 73.73C552.22 73.66 552.51 74 552.5 74.88C552.46 77.65 552.48 80.43 552.48 83.2C552.48 85.74 552.51 88.28 552.48 90.82C552.41 95.91 549.45 99.23 544.38 99.85C542.5 100.08 540.64 99.93 538.87 99.22C535.53 97.88 533.63 95.41 533.47 91.81C533.34 89 533.45 86.18 533.45 83.36C533.44 83.36 533.43 83.36 533.42 83.36"/>
+<path d="M579.42 83.5C579.42 80.61 579.44 77.71 579.4 74.82C579.39 74 579.63 73.68 580.48 73.73C581.47 73.8 582.47 73.8 583.46 73.73C584.39 73.66 584.6 74.04 584.59 74.89C584.56 80.01 584.57 85.12 584.58 90.24C584.58 90.75 584.6 91.27 584.66 91.78C584.96 93.98 586.48 95.35 588.66 95.42C591.09 95.5 592.71 94.3 593.15 92.07C593.26 91.49 593.27 90.89 593.28 90.3C593.29 85.18 593.3 80.07 593.27 74.95C593.26 74.04 593.46 73.65 594.45 73.73C595.52 73.81 596.59 73.77 597.67 73.74C598.22 73.73 598.48 73.95 598.48 74.5C598.46 80.29 598.63 86.09 598.36 91.86C598.14 96.54 594.79 99.53 590.04 99.89C587.99 100.05 585.98 99.84 584.12 98.9C581.22 97.45 579.6 95.07 579.46 91.83C579.36 89.06 579.45 86.28 579.45 83.5Z"/>
+<path d="M489.32 83.45C489.32 80.6 489.36 77.74 489.31 74.89C489.3 74.02 489.52 73.66 490.45 73.73C491.39 73.8 492.36 73.81 493.3 73.73C494.28 73.64 494.51 74.03 494.5 74.95C494.47 80.18 494.48 85.41 494.49 90.65C494.5 93.02 495.37 94.49 497.11 95.15C500.25 96.34 503.15 94.38 503.18 90.96C503.22 85.69 503.21 80.41 503.17 75.14C503.16 74.09 503.36 73.6 504.53 73.73C505.51 73.83 506.52 73.77 507.51 73.74C508.11 73.72 508.39 73.94 508.39 74.55C508.36 80.34 508.54 86.13 508.26 91.91C508.04 96.57 504.64 99.57 499.9 99.89C497.89 100.04 495.92 99.84 494.09 98.93C491.18 97.5 489.52 95.14 489.38 91.9C489.26 89.09 489.36 86.27 489.36 83.45C489.35 83.45 489.34 83.45 489.32 83.45"/>
+<path d="M333.11 86.71C333.11 82.79 333.14 78.87 333.1 74.95C333.09 74.02 333.35 73.72 334.31 73.73C339.47 73.77 344.62 73.77 349.79 73.72C350.75 73.71 351 74.01 350.99 74.93C350.98 78.24 351.02 78.24 347.71 78.24C344.9 78.24 342.08 78.26 339.26 78.23C338.56 78.22 338.27 78.38 338.3 79.14C338.36 80.61 338.35 82.07 338.3 83.54C338.27 84.28 338.53 84.48 339.25 84.47C341.43 84.43 343.61 84.49 345.8 84.44C346.63 84.42 346.88 84.69 346.89 85.52C346.92 88.95 346.95 88.95 343.49 88.95C342.18 88.95 340.87 89 339.57 88.93C338.61 88.87 338.26 89.12 338.29 90.15C338.36 92.92 338.27 95.7 338.34 98.47C338.36 99.49 338.01 99.79 337.05 99.71C336.14 99.63 335.21 99.63 334.31 99.71C333.34 99.79 333.09 99.4 333.1 98.48C333.14 94.56 333.11 90.64 333.11 86.71"/>
+<path d="M316.18 91.84C314.51 91.84 312.84 91.88 311.17 91.82C310.3 91.79 310.29 92.16 310.47 92.81C311.05 94.9 313.46 95.98 315.93 95.26C316.8 95.01 317.53 94.55 318.07 93.84C318.46 93.33 318.77 93.32 319.2 93.79C319.82 94.45 320.46 95.12 321.16 95.7C321.82 96.27 321.72 96.7 321.16 97.25C318.74 99.61 315.79 100.27 312.59 99.8C308.21 99.15 305.61 96.24 305.12 91.8C304.94 90.21 304.91 88.63 305.27 87.07C306.3 82.68 309.55 80.26 314.12 80.42C318.27 80.56 321.37 83.41 322.06 87.73C322.22 88.75 322.32 89.77 322.33 90.81C322.33 91.57 322.1 91.87 321.3 91.85C319.59 91.8 317.89 91.84 316.18 91.84"/>
+<path d="M512.58 86.75C512.58 82.86 512.61 78.98 512.56 75.09C512.55 74.09 512.79 73.62 513.89 73.73C514.79 73.82 515.72 73.82 516.62 73.73C517.62 73.63 517.8 74.06 517.8 74.96C517.77 81.3 517.81 87.64 517.76 93.99C517.75 95 518.05 95.23 519.02 95.21C522.39 95.16 525.77 95.22 529.14 95.17C530.09 95.16 530.47 95.39 530.46 96.42C530.44 99.69 530.48 99.69 527.16 99.69C522.75 99.69 518.35 99.65 513.94 99.72C512.79 99.74 512.55 99.34 512.56 98.29C512.61 94.44 512.58 90.6 512.58 86.75"/>
+<path d="M295.3 92.16C296.23 88.71 297.18 85.32 298.02 81.9C298.27 80.89 298.71 80.54 299.73 80.63C300.79 80.72 301.88 80.68 302.95 80.64C303.77 80.61 304.09 80.74 303.78 81.7C301.9 87.41 300.08 93.14 298.25 98.87C298.07 99.43 297.82 99.73 297.17 99.7C295.86 99.66 294.55 99.66 293.24 99.7C292.59 99.73 292.33 99.44 292.14 98.88C290.29 93.11 288.44 87.36 286.55 81.61C286.29 80.81 286.5 80.62 287.27 80.64C288.46 80.67 289.66 80.72 290.84 80.62C291.77 80.55 292.08 80.96 292.29 81.77C293.13 85.02 294.02 88.27 294.89 91.52C294.95 91.73 294.92 92 295.3 92.16"/>
+<path d="M151.35 48.69C154.41 50.82 155.3 52.73 154.6 55.71C154 58.3 151.93 60.02 148.98 60.14C146.29 60.25 143.59 60.16 140.89 60.2C139.97 60.22 140.12 59.62 140.12 59.09C140.12 54.82 140.12 50.54 140.12 46.26C140.12 43.88 140.15 41.51 140.11 39.13C140.09 38.35 140.27 38.01 141.15 38.03C143.64 38.09 146.14 37.99 148.64 38.08C152.9 38.23 155.39 41.5 154.31 45.38C153.93 46.77 153.32 47.43 151.35 48.69"/>
+<path d="M163.33 42.49C163.33 43.29 163.33 43.74 163.33 44.2C163.34 49.11 163.33 54.03 163.36 58.95C163.37 59.75 163.34 60.24 162.27 60.23C161.17 60.23 161.08 59.78 161.08 58.89C161.11 52.35 161.09 45.81 161.11 39.27C161.11 38.85 160.83 38.15 161.51 38.1C162.19 38.05 163.04 37.67 163.56 38.54C163.8 38.95 164.06 39.35 164.3 39.76C167.38 44.75 170.46 49.74 173.53 54.73C173.73 55.06 173.94 55.38 174.35 55.68C174.35 55.19 174.35 54.7 174.35 54.21C174.34 49.25 174.36 44.3 174.31 39.34C174.3 38.44 174.41 38.02 175.5 38.01C176.68 37.99 176.64 38.57 176.64 39.39C176.62 45.9 176.64 52.4 176.61 58.9C176.61 59.35 176.94 60.09 176.15 60.15C175.43 60.2 174.57 60.53 174.04 59.57C173.4 58.43 172.66 57.35 171.96 56.24C169.36 52.08 166.75 47.91 164.14 43.75C163.94 43.43 163.73 43.11 163.33 42.49"/>
+<path d="M358.59 55.67C358.59 55.06 358.59 54.45 358.59 53.83C358.58 48.96 358.59 44.08 358.55 39.2C358.54 38.37 358.68 37.99 359.63 38.02C360.5 38.05 360.89 38.17 360.89 39.18C360.84 45.76 360.87 52.34 360.85 58.93C360.85 59.36 361.18 60.11 360.36 60.15C359.64 60.2 358.82 60.5 358.26 59.55C357.05 57.51 355.75 55.52 354.49 53.5C352.45 50.25 350.41 46.99 348.37 43.73C348.17 43.41 347.96 43.1 347.57 42.5C347.57 43.38 347.57 43.92 347.57 44.46C347.57 49.38 347.55 54.29 347.61 59.21C347.61 60.13 347.22 60.22 346.48 60.21C345.76 60.2 345.3 60.18 345.31 59.23C345.35 52.49 345.33 45.75 345.34 39.01C345.34 38.68 345.2 38.14 345.65 38.11C346.32 38.07 347.08 37.75 347.67 38.37C347.86 38.57 347.96 38.83 348.11 39.07C351.33 44.3 354.55 49.53 357.77 54.75C357.97 55.07 358.18 55.39 358.38 55.71C358.45 55.7 358.52 55.68 358.59 55.67"/>
+<path d="M307.34 55.67C307.34 55.05 307.34 54.45 307.34 53.83C307.34 48.95 307.35 44.08 307.3 39.2C307.3 38.37 307.44 37.99 308.39 38.02C309.26 38.05 309.65 38.17 309.64 39.18C309.6 45.76 309.62 52.34 309.61 58.93C309.61 59.36 309.93 60.11 309.12 60.16C308.39 60.2 307.57 60.5 307.02 59.55C305.81 57.51 304.51 55.52 303.25 53.5C301.21 50.25 299.16 46.99 297.12 43.73C296.93 43.41 296.71 43.1 296.33 42.5C296.33 43.38 296.33 43.92 296.33 44.46C296.33 49.38 296.31 54.29 296.36 59.21C296.37 60.13 295.98 60.22 295.23 60.21C294.52 60.2 294.06 60.18 294.07 59.23C294.11 52.49 294.09 45.75 294.09 39.01C294.09 38.68 293.95 38.14 294.41 38.11C295.07 38.07 295.84 37.75 296.43 38.37C296.61 38.57 296.72 38.84 296.87 39.07C300.09 44.3 303.31 49.53 306.53 54.75C306.73 55.07 306.94 55.39 307.14 55.71C307.21 55.7 307.27 55.68 307.34 55.67"/>
+<path d="M359.05 86.73C359.05 90.65 359.03 94.57 359.07 98.49C359.08 99.4 358.86 99.79 357.88 99.71C356.94 99.62 355.97 99.63 355.03 99.71C354.04 99.79 353.82 99.36 353.83 98.46C353.87 94.75 353.85 91.02 353.85 87.3C353.85 83.22 353.88 79.14 353.83 75.07C353.82 74.04 354.11 73.63 355.18 73.73C356.04 73.81 356.93 73.8 357.79 73.73C358.77 73.65 359.09 73.96 359.07 74.97C359.02 78.89 359.05 82.81 359.05 86.73"/>
+<path d="M276.11 86.71C276.11 90.55 276.05 94.4 276.14 98.23C276.18 99.5 275.77 99.83 274.6 99.71C273.7 99.62 272.77 99.66 271.86 99.7C271.12 99.74 270.9 99.41 270.9 98.72C270.91 90.72 270.91 82.73 270.9 74.73C270.9 73.94 271.23 73.7 271.98 73.73C273.01 73.79 274.05 73.8 275.07 73.73C275.95 73.67 276.13 74.05 276.12 74.84C276.09 78.8 276.11 82.75 276.11 86.71"/>
+<path d="M416.36 49.14C416.36 45.84 416.39 42.55 416.33 39.26C416.31 38.25 416.64 38 417.61 38.03C420.07 38.1 422.53 38.04 424.99 38.06C428.15 38.09 430.39 39.95 430.93 42.98C431.48 46.09 430.07 48.7 427.12 49.79C426.41 50.05 426.54 50.32 426.78 50.79C428.11 53.48 429.46 56.17 430.75 58.88C430.93 59.25 431.68 59.88 430.95 60.1C430.3 60.29 429.27 60.67 428.75 59.6C427.98 58 427.22 56.39 426.45 54.78C426.37 54.61 426.29 54.42 426.2 54.25C425.49 52.93 425.28 50.99 424.1 50.38C422.88 49.74 421.08 50.25 419.53 50.18C418.8 50.15 418.59 50.37 418.6 51.11C418.64 53.68 418.6 56.26 418.62 58.84C418.63 59.64 418.71 60.25 417.52 60.23C416.42 60.22 416.33 59.77 416.34 58.89C416.38 55.64 416.36 52.39 416.36 49.14"/>
+<path d="M251.9 49.1C251.9 45.77 251.93 42.44 251.89 39.11C251.88 38.29 252.1 38 252.95 38.04C255.84 38.18 258.76 37.76 261.63 38.26C264.8 38.82 266.54 40.94 266.57 44.14C266.6 47.39 266.59 50.64 266.57 53.89C266.55 57.57 264.37 59.94 260.66 60.13C258 60.27 255.34 60.16 252.68 60.2C251.88 60.21 251.9 59.76 251.9 59.21C251.91 55.84 251.9 52.47 251.9 49.1"/>
+<path d="M511.45 60.43C509.58 60.42 508.06 60.21 506.64 59.51C504.38 58.4 503.33 56.52 503.43 54.03C503.46 53.1 504.02 53.29 504.54 53.29C505.07 53.28 505.61 53.11 505.65 54.04C505.75 56.38 506.76 57.61 509 58.17C510.68 58.59 512.38 58.63 514.04 58.02C515.27 57.56 516.11 56.69 516.31 55.35C516.52 53.98 516.05 52.86 514.91 52.04C513.48 51 511.85 50.38 510.24 49.71C508.96 49.18 507.66 48.68 506.47 47.98C504.53 46.83 503.69 45.13 503.92 42.88C504.14 40.77 505.32 39.36 507.27 38.66C509.86 37.71 512.51 37.76 515.05 38.86C517.29 39.84 518.43 41.63 518.46 44.11C518.48 44.78 518.27 45.11 517.59 44.98C517.07 44.89 516.32 45.39 516.19 44.27C515.89 41.66 514.72 40.56 512.11 40.13C510.88 39.93 509.66 39.98 508.47 40.35C507.13 40.77 506.29 41.64 506.11 43.05C505.93 44.44 506.48 45.52 507.67 46.27C508.79 46.96 510.03 47.39 511.23 47.88C512.89 48.56 514.55 49.21 516.04 50.21C517.87 51.43 518.86 53.07 518.6 55.33C518.33 57.68 516.91 59.11 514.78 59.88C513.62 60.31 512.39 60.47 511.45 60.43"/>
+<path d="M443.45 60.43C441.57 60.43 440.02 60.18 438.57 59.45C436.41 58.34 435.38 56.39 435.5 53.99C435.54 53.14 436.04 53.25 436.54 53.29C437.01 53.33 437.64 52.99 437.72 53.96C437.94 56.72 439.15 57.91 441.93 58.33C443.29 58.54 444.61 58.51 445.93 58.08C447.23 57.65 448.12 56.8 448.38 55.43C448.64 53.96 448.09 52.79 446.86 51.94C445.31 50.88 443.55 50.23 441.84 49.52C440.67 49.02 439.49 48.56 438.41 47.89C436.52 46.73 435.76 45.02 436 42.84C436.22 40.84 437.31 39.46 439.16 38.74C441.87 37.69 444.61 37.73 447.26 38.94C449.46 39.93 450.5 41.73 450.54 44.15C450.55 44.87 450.26 45.08 449.63 44.99C449.09 44.91 448.37 45.34 448.26 44.23C448.01 41.72 446.79 40.57 444.27 40.14C442.9 39.91 441.57 39.97 440.28 40.45C439.06 40.89 438.33 41.78 438.18 43.09C438.03 44.38 438.49 45.41 439.58 46.16C440.68 46.9 441.92 47.32 443.12 47.81C444.81 48.5 446.52 49.16 448.05 50.16C449.93 51.39 450.95 53.06 450.67 55.37C450.38 57.77 448.9 59.18 446.7 59.93C445.57 60.32 444.39 60.47 443.45 60.43"/>
+<path d="M226.65 60.19C225.87 60.41 225.56 59.9 225.34 59.16C225.03 58.11 224.93 56.68 224.19 56.14C223.46 55.61 222.06 55.96 220.95 55.95C219.12 55.94 217.3 55.98 215.47 55.94C214.85 55.92 214.53 56.11 214.37 56.71C214.11 57.62 213.76 58.52 213.5 59.43C213.35 59.96 213.11 60.19 212.51 60.21C210.8 60.25 210.8 60.29 211.34 58.64C213.45 52.18 215.59 45.71 217.66 39.23C217.95 38.32 218.33 37.95 219.31 38.03C220.18 38.11 220.89 37.98 221.26 39.17C223.34 45.77 225.54 52.34 227.69 58.92C228.11 60.2 228.1 60.2 226.65 60.19"/>
+<path d="M338.77 46.38C338.77 48.52 338.7 50.66 338.78 52.8C338.98 58.29 334.74 61.04 329.75 60.32C325.95 59.77 323.71 57.29 323.63 53.45C323.53 48.62 323.62 43.78 323.58 38.95C323.57 37.92 324.18 38.06 324.82 38.05C325.47 38.03 325.93 38.03 325.91 38.95C325.87 43.82 325.87 48.7 325.91 53.57C325.92 56.24 327.7 58.05 330.5 58.42C333.15 58.77 335.51 57.37 336.25 55.04C336.48 54.3 336.47 53.55 336.47 52.8C336.47 48.28 336.49 43.77 336.45 39.25C336.45 38.35 336.64 38.02 337.62 38.01C338.62 38.01 338.8 38.36 338.79 39.25C338.73 41.62 338.77 44 338.77 46.38"/>
+<path d="M287.52 46.56C287.52 48.62 287.45 50.68 287.54 52.74C287.75 58.1 283.76 60.96 278.67 60.35C274.81 59.88 272.46 57.3 272.38 53.39C272.29 48.59 272.38 43.8 272.34 39C272.33 38.04 272.82 38.04 273.52 38.04C274.23 38.03 274.68 38.05 274.68 39.01C274.62 43.73 274.67 48.45 274.64 53.16C274.64 55.24 275.37 56.91 277.28 57.84C279.27 58.8 281.3 58.73 283.18 57.51C284.75 56.49 285.25 54.91 285.23 53.09C285.21 48.54 285.26 43.98 285.2 39.42C285.19 38.36 285.43 37.95 286.57 38.02C287.39 38.06 287.55 38.34 287.54 39.07C287.5 41.57 287.52 44.06 287.52 46.56"/>
+<path d="M205.55 49.14C205.55 52.35 205.54 55.56 205.56 58.77C205.56 59.59 205.67 60.24 204.4 60.24C203.05 60.24 203.3 59.46 203.3 58.71C203.3 56.17 203.27 53.64 203.32 51.1C203.35 50.19 203.06 49.96 202.18 49.98C199.4 50.04 196.62 50.02 193.84 49.99C193.12 49.98 192.88 50.18 192.89 50.92C192.94 53.65 192.87 56.39 192.93 59.12C192.96 60.08 192.59 60.2 191.77 60.22C190.86 60.24 190.62 59.96 190.63 59.08C190.67 52.42 190.67 45.76 190.63 39.1C190.62 38.12 191.03 38.03 191.83 38.03C192.61 38.03 192.95 38.17 192.93 39.06C192.88 41.75 192.94 44.45 192.89 47.14C192.88 47.89 193.1 48.07 193.82 48.06C196.64 48.02 199.46 48.01 202.28 48.07C203.16 48.09 203.33 47.77 203.32 46.98C203.28 44.32 203.34 41.66 203.28 39.01C203.26 38.06 203.73 38.04 204.44 38.04C205.19 38.02 205.59 38.11 205.57 39.03C205.52 42.4 205.55 45.77 205.55 49.14"/>
+<path d="M396.33 49.03C396.33 45.7 396.36 42.37 396.32 39.04C396.31 38.24 396.56 38.03 397.34 38.04C401.47 38.07 405.6 38.07 409.73 38.04C410.48 38.03 410.78 38.2 410.77 39.02C410.77 39.8 410.54 40.03 409.75 40.02C406.38 39.99 403 40.04 399.62 39.99C398.78 39.98 398.55 40.24 398.58 41.06C398.63 43.08 398.62 45.11 398.58 47.13C398.56 47.84 398.73 48.08 399.49 48.07C401.75 48.01 404.02 48.09 406.28 48.03C407.15 48 407.22 48.38 407.24 49.08C407.26 49.82 407.01 50.03 406.29 50.02C404.06 49.98 401.84 50.04 399.61 49.98C398.74 49.96 398.56 50.27 398.58 51.07C398.63 53.13 398.63 55.2 398.58 57.25C398.56 58.03 398.77 58.27 399.57 58.26C402.94 58.22 406.32 58.25 409.69 58.23C410.38 58.23 410.78 58.28 410.78 59.16C410.77 60.03 410.47 60.21 409.67 60.21C405.58 60.17 401.49 60.17 397.4 60.21C396.57 60.21 396.3 59.98 396.32 59.14C396.36 55.77 396.33 52.4 396.33 49.03"/>
+<path d="M484.52 49.03C484.52 45.7 484.54 42.37 484.5 39.04C484.49 38.24 484.75 38.03 485.52 38.04C489.65 38.07 493.78 38.07 497.91 38.04C498.66 38.03 498.96 38.2 498.95 39.02C498.95 39.8 498.72 40.03 497.94 40.02C494.56 39.99 491.19 40.04 487.81 39.99C486.96 39.98 486.74 40.24 486.76 41.06C486.82 43.08 486.81 45.11 486.76 47.13C486.75 47.84 486.92 48.08 487.68 48.07C489.94 48.01 492.2 48.09 494.46 48.03C495.34 48 495.41 48.38 495.43 49.08C495.45 49.82 495.19 50.03 494.47 50.02C492.25 49.98 490.02 50.04 487.8 49.98C486.92 49.96 486.74 50.27 486.76 51.07C486.81 53.13 486.81 55.2 486.76 57.25C486.74 58.03 486.95 58.27 487.75 58.26C491.12 58.22 494.5 58.25 497.88 58.23C498.56 58.23 498.97 58.28 498.96 59.16C498.95 60.03 498.66 60.21 497.86 60.21C493.76 60.17 489.67 60.17 485.58 60.21C484.75 60.21 484.49 59.98 484.5 59.14C484.54 55.77 484.52 52.4 484.52 49.03"/>
+<path d="M383.45 57.01C384.57 53.42 385.62 50.05 386.68 46.68C387.48 44.07 388.29 41.46 389.1 38.86C389.32 38.18 390.93 37.66 391.46 38.12C391.86 38.47 391.46 38.86 391.36 39.19C389.78 44.12 388.17 49.04 386.57 53.96C386.02 55.66 385.44 57.34 384.95 59.05C384.71 59.89 384.33 60.25 383.39 60.23C382.5 60.21 382.09 59.99 381.81 59.09C379.74 52.49 377.59 45.92 375.5 39.33C375.38 38.96 374.69 38.25 375.57 38.12C376.26 38.02 377.32 37.5 377.71 38.84C378.43 41.3 379.23 43.74 380 46.2C381.03 49.48 382.05 52.76 383.08 56.04C383.16 56.29 383.27 56.54 383.45 57.01"/>
+<path d="M470.26 50.07C470.26 47.21 470.26 44.36 470.26 41.5C470.26 40.01 470.26 40.01 468.7 40.01C467.35 40.01 466 39.96 464.65 40.02C463.77 40.06 463.85 39.54 463.83 38.96C463.81 38.35 463.92 38.03 464.66 38.04C469.23 38.07 473.79 38.07 478.36 38.04C479.11 38.03 479.2 38.37 479.18 38.97C479.16 39.55 479.24 40.06 478.36 40.03C476.77 39.96 475.18 40.06 473.59 39.99C472.68 39.94 472.47 40.25 472.48 41.12C472.52 47.07 472.49 53.02 472.51 58.97C472.52 59.8 472.44 60.24 471.39 60.23C470.39 60.22 470.23 59.86 470.24 58.99C470.29 56.02 470.26 53.04 470.26 50.07"/>
+<path d="M233.07 49.12C233.07 45.79 233.11 42.46 233.05 39.13C233.04 38.21 233.36 38.02 234.21 38.02C235.08 38.02 235.36 38.22 235.36 39.14C235.32 45.12 235.36 51.11 235.31 57.09C235.3 58.02 235.55 58.28 236.49 58.27C239.66 58.2 242.84 58.26 246.02 58.22C246.78 58.21 247.04 58.43 247.04 59.22C247.04 60.03 246.75 60.21 246 60.2C242.03 60.17 238.06 60.16 234.09 60.21C233.21 60.22 233.05 59.88 233.06 59.1C233.09 55.78 233.07 52.45 233.07 49.12"/>
+<path d="M458.66 49.12C458.66 52.49 458.62 55.86 458.68 59.23C458.7 60.18 458.24 60.21 457.52 60.21C456.8 60.21 456.35 60.18 456.36 59.23C456.39 52.49 456.39 45.75 456.36 39.01C456.35 38.05 456.81 38.04 457.52 38.04C458.24 38.04 458.7 38.05 458.68 39.01C458.62 42.38 458.66 45.75 458.66 49.12"/>
+<path d="M370 49.12C370 52.49 369.96 55.86 370.02 59.23C370.04 60.18 369.58 60.21 368.86 60.21C368.14 60.21 367.69 60.18 367.7 59.23C367.73 52.49 367.73 45.75 367.7 39.01C367.69 38.05 368.15 38.04 368.86 38.04C369.58 38.04 370.04 38.05 370.02 39.01C369.96 42.38 370 45.75 370 49.12"/>
+<path d="M133.33 49.21C133.33 52.54 133.3 55.88 133.35 59.2C133.36 60.12 132.97 60.23 132.22 60.21C131.53 60.19 131.02 60.23 131.03 59.25C131.06 52.51 131.07 45.77 131.02 39.03C131.02 37.96 131.59 38.09 132.29 38.04C133.14 37.97 133.36 38.28 133.35 39.11C133.3 42.47 133.33 45.84 133.33 49.21"/>
+<path d="M524.3 49.2C524.3 45.83 524.34 42.46 524.28 39.09C524.26 38.1 524.7 38.03 525.49 38.03C526.25 38.03 526.61 38.14 526.6 39.05C526.56 45.75 526.56 52.45 526.61 59.14C526.61 60.14 526.2 60.19 525.41 60.22C524.5 60.26 524.27 59.94 524.28 59.07C524.32 55.78 524.3 52.49 524.3 49.2"/>
+<path d="M356.5 65.66C358.19 65.64 359.43 66.84 359.46 68.55C359.51 70.28 358.22 71.61 356.52 71.61C354.87 71.6 353.63 70.33 353.61 68.63C353.6 66.93 354.81 65.67 356.5 65.66"/>
+<path d="M276.53 68.62C276.52 70.31 275.27 71.59 273.62 71.6C271.92 71.62 270.64 70.29 270.68 68.55C270.71 66.84 271.94 65.64 273.64 65.66C275.32 65.68 276.54 66.93 276.53 68.62"/>
+<path d="M595.42 68.37C595.43 70.05 594.18 71.34 592.54 71.37C590.83 71.39 589.55 70.08 589.57 68.34C589.59 66.62 590.82 65.41 592.51 65.42C594.2 65.43 595.41 66.66 595.42 68.37"/>
+<path d="M585.31 71.37C583.66 71.35 582.42 70.08 582.42 68.38C582.41 66.68 583.63 65.43 585.32 65.42C587.05 65.41 588.31 66.7 588.27 68.45C588.23 70.13 586.97 71.38 585.31 71.37"/>
+<path d="M549.42 68.45C549.38 70.14 548.12 71.38 546.46 71.37C544.76 71.35 543.5 69.99 543.57 68.26C543.64 66.54 544.88 65.38 546.59 65.42C548.26 65.46 549.46 66.75 549.42 68.45"/>
+<path d="M539.28 71.37C537.64 71.34 536.41 70.04 536.42 68.35C536.43 66.64 537.66 65.41 539.34 65.42C541.08 65.42 542.33 66.73 542.27 68.47C542.21 70.16 540.95 71.39 539.28 71.37"/>
+<path d="M527.14 33.19C527.14 34.25 526.38 34.98 525.33 34.96C524.28 34.93 523.59 34.18 523.62 33.09C523.66 32.06 524.34 31.39 525.37 31.39C526.43 31.39 527.16 32.12 527.14 33.19"/>
+<path d="M459.22 33.15C459.23 34.21 458.49 34.96 457.44 34.96C456.39 34.95 455.68 34.2 455.7 33.13C455.71 32.09 456.38 31.41 457.41 31.39C458.47 31.37 459.21 32.09 459.22 33.15"/>
+<path d="M370.56 33.21C370.54 34.26 369.78 34.99 368.73 34.96C367.68 34.92 366.99 34.16 367.04 33.07C367.08 32.04 367.77 31.39 368.8 31.39C369.86 31.4 370.58 32.14 370.56 33.21"/>
+<path d="M334.03 31.39C335.08 31.41 335.79 32.16 335.76 33.23C335.73 34.29 334.95 35 333.9 34.96C332.9 34.91 332.23 34.2 332.23 33.17C332.23 32.09 332.95 31.38 334.03 31.39"/>
+<path d="M330.28 33.21C330.26 34.26 329.5 34.99 328.45 34.96C327.4 34.92 326.71 34.16 326.76 33.07C326.8 32.04 327.49 31.39 328.52 31.39C329.58 31.4 330.3 32.14 330.28 33.21"/>
+<path d="M133.89 33.2C133.88 34.26 133.11 34.99 132.06 34.96C131.01 34.93 130.33 34.16 130.37 33.08C130.41 32.05 131.1 31.39 132.13 31.39C133.19 31.39 133.91 32.14 133.89 33.2"/>
+</g>
+<mask id="harf" maskUnits="userSpaceOnUse" x="0" y="0" width="601" height="141"><use href="#yazi" fill="#fff"/><g fill="#000">
+<path d="M561.88 91.78C561.96 90.95 561.43 89.62 562.06 88.98C562.74 88.29 564.09 88.79 565.14 88.76C566.04 88.74 566.96 88.64 567.86 88.89C569.56 89.35 570.36 90.5 570.23 92.34C570.12 93.89 569.03 95.05 567.38 95.14C565.76 95.24 564.13 95.16 562.51 95.2C561.95 95.21 561.86 94.92 561.87 94.46C561.89 93.63 561.88 92.8 561.88 91.78"/>
+<path d="M561.88 81.14C561.96 80.34 561.46 79.09 562.06 78.46C562.68 77.81 563.94 78.3 564.92 78.25C565.63 78.21 566.35 78.21 567.05 78.27C568.73 78.41 569.86 79.48 569.97 81.01C570.11 82.8 569.26 84 567.47 84.33C565.79 84.63 564.07 84.41 562.37 84.45C561.83 84.46 561.88 84.05 561.88 83.7C561.88 82.91 561.88 82.11 561.88 81.14"/>
+<path d="M226.52 86.76C226.52 85.34 226.49 83.91 226.53 82.48C226.6 79.94 228.23 78.15 230.56 78.02C233.33 77.86 235.28 79.3 235.45 82.04C235.63 85.16 235.63 88.31 235.44 91.43C235.28 94.14 233.29 95.58 230.52 95.41C228.19 95.27 226.59 93.48 226.52 90.92C226.49 89.54 226.52 88.15 226.52 86.76"/>
+<path d="M179.09 86.73C179.09 85.34 179.07 83.96 179.1 82.57C179.15 79.9 180.82 78.1 183.28 78.01C186.02 77.91 187.9 79.43 188.04 82.19C188.2 85.2 188.19 88.21 188.05 91.22C187.92 93.96 186.03 95.51 183.3 95.42C180.82 95.34 179.15 93.56 179.1 90.89C179.07 89.5 179.09 88.12 179.09 86.73"/>
+<path d="M397.95 80.26C398.11 80.59 398.2 80.72 398.24 80.87C399.3 84.38 400.36 87.89 401.47 91.59C399.29 91.59 397.21 91.59 395.14 91.59C394.48 91.58 394.75 91.11 394.83 90.82C395.84 87.37 396.86 83.93 397.95 80.26"/>
+<path d="M313.6 88.5C312.73 88.5 311.86 88.48 310.99 88.51C310.49 88.52 310.3 88.4 310.36 87.84C310.53 86.12 311.77 84.93 313.5 84.91C315.32 84.88 316.64 86.02 316.85 87.74C316.92 88.29 316.84 88.54 316.21 88.51C315.34 88.46 314.47 88.5 313.6 88.5"/>
+<path d="M142.39 53.92C142.39 52.77 142.41 51.62 142.38 50.47C142.36 49.92 142.51 49.7 143.11 49.71C144.89 49.75 146.68 49.67 148.46 49.75C150.84 49.85 152.37 51.42 152.48 53.75C152.59 56.21 151.28 57.9 148.81 58.14C146.88 58.32 144.93 58.2 142.98 58.25C142.38 58.26 142.38 57.91 142.38 57.48C142.39 56.29 142.39 55.11 142.39 53.92"/>
+<path d="M142.39 43.88C142.39 42.92 142.43 41.97 142.37 41.02C142.33 40.29 142.5 39.96 143.33 39.99C144.91 40.05 146.5 39.96 148.09 40.02C150.95 40.12 152.62 42.03 152.21 44.63C151.96 46.18 150.89 47.27 149.22 47.59C147.14 47.98 145.03 47.69 142.93 47.77C142.4 47.79 142.38 47.46 142.38 47.08C142.39 46.01 142.39 44.94 142.39 43.88"/>
+<path d="M418.62 43.86C418.74 42.77 418.03 41.02 418.87 40.23C419.7 39.46 421.44 40.04 422.78 40.02C423.68 40 424.6 39.93 425.5 40.11C427.52 40.51 428.8 42.07 428.79 44.16C428.77 46.21 427.55 47.78 425.55 48.1C423.43 48.45 421.29 48.18 419.15 48.25C418.61 48.26 418.61 47.92 418.61 47.54C418.62 46.39 418.62 45.25 418.62 43.86"/>
+<path d="M254.16 49.11C254.16 46.42 254.2 43.73 254.14 41.03C254.12 40.17 254.41 39.96 255.22 39.99C256.73 40.05 258.24 39.99 259.75 40.02C262.64 40.06 264.27 41.63 264.32 44.5C264.38 47.59 264.38 50.68 264.32 53.77C264.27 56.52 262.71 58.09 259.95 58.21C258.33 58.29 256.7 58.2 255.07 58.26C254.32 58.29 254.14 58.03 254.15 57.31C254.19 54.58 254.16 51.85 254.16 49.11"/>
+<path d="M219.45 40.92C219.71 41.7 219.89 42.18 220.05 42.67C221.25 46.38 222.45 50.09 223.71 53.99C220.97 53.99 218.35 53.99 215.72 54C215.18 54 215.29 53.66 215.39 53.36C216.71 49.31 218.03 45.26 219.45 40.92"/>
+</g></mask>
+</defs></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-gorev" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.3 2.5 2.5 4.8-5.3"/></symbol>
+<symbol id="i-takvim" viewBox="0 0 24 24"><rect x="3.6" y="5" width="16.8" height="15.4" rx="3.6"/><path d="M3.8 10h16.4M8.2 3v3.6M15.8 3v3.6"/></symbol>
+<symbol id="i-etkinlik" viewBox="0 0 24 24"><path d="M4 8.2A2.2 2.2 0 0 1 6.200 6h11.600A2.200 2.200 0 0 1 20 8.200v1.500a2.300 2.300 0 0 0 0 4.600v1.500a2.200 2.200 0 0 1-2.200 2.200H6.200A2.200 2.200 0 0 1 4 15.800v-1.500a2.300 2.300 0 0 0 0-4.600zM14.300 6.200v1.600M14.300 11.200v1.600M14.300 16.200v1.600"/></symbol>
+<symbol id="i-tutanak" viewBox="0 0 24 24"><path d="M7.600 3.600h6.200l4.800 4.800v9.800a2.200 2.200 0 0 1-2.200 2.200H7.600a2.200 2.200 0 0 1-2.200-2.200V5.800a2.200 2.200 0 0 1 2.200-2.200zM13.600 3.800v4.800h4.800M8.800 12.800h6.400M8.800 16.200h4.200"/></symbol>
+<symbol id="i-kadro" viewBox="0 0 24 24"><circle cx="9.200" cy="8.400" r="3.500"/><path d="M2.800 19.400c.5-3.400 3-5.300 6.400-5.300s5.900 1.900 6.400 5.300M15.600 5.200a3.400 3.400 0 0 1 0 6.400M18 14.700c1.800.8 2.900 2.400 3.200 4.700"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></symbol>
+<symbol id="i-geri" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></symbol>
+</defs></svg>
+<div id="acilis" aria-hidden="true"><canvas></canvas><span>EconFin</span></div>
 <script>
-document.getElementById('ios').hidden=android;document.getElementById('android').hidden=!android;
-document.getElementById('git').href=UYGULAMA;
+// Açılış: renk damlaları yayılır, logo onların içinden belirir, altına EconFin gelir.
+// Veri hazır olunca ortadan büyüyen damla uygulamayı açar.
+(()=>{
+// Yalnızca uygulama ilk açılırken: bölüm değişince ya da sayfa yenilenince oynamaz.
+try{if(sessionStorage.getItem('acilis')){document.getElementById('acilis').remove();return}sessionStorage.setItem('acilis','1')}catch(e){}
+const kok=document.getElementById('acilis'),cv=kok.querySelector('canvas'),ad=kok.querySelector('span'),c=cv.getContext('2d');
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const W=innerWidth,H=innerHeight,O=Math.min(devicePixelRatio||1,2),cap=Math.hypot(W,H);
+cv.width=W*O;cv.height=H*O;c.scale(O,O);
+let tohum=7;const rs=()=>{tohum=(tohum*16807)%2147483647;return tohum/2147483647},gs=()=>(rs()+rs()+rs()-1.5)/1.5;
+const yay=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a))),cik=x=>1-(1-x)**4,yum=x=>x<.5?8*x**4:1-(-2*x+2)**4/2;
+
+// Kenarı düzensiz damla: her turda kenar ortaları rastgele itilir.
+const boz=(p,tur,guc)=>{for(;tur--;guc*=.56){const y=[];p.forEach((a,i)=>{const b=p[(i+1)%p.length],u=Math.hypot(b[0]-a[0],b[1]-a[1]),n=gs()*guc*u,k=.5+gs()*.16;
+  y.push(a,[a[0]+(b[0]-a[0])*k+(b[1]-a[1])/u*n,a[1]+(b[1]-a[1])*k-(b[0]-a[0])/u*n])});p=y}return p};
+const cember=r=>Array.from({length:12},(_,i)=>{const a=i/12*Math.PI*2,q=r*(1+gs()*.09);return[Math.cos(a)*q,Math.sin(a)*q]});
+const yol=(x,p)=>{x.beginPath();p.forEach((a,i)=>{const b=p[(i+1)%p.length],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;i?x.quadraticCurveTo(a[0],a[1],mx,my):x.moveTo(mx,my)});x.closePath()};
+const N=640,R=N*.33;
+const tuval=f=>{const k=document.createElement('canvas');k.width=k.height=N;const x=k.getContext('2d');x.translate(N/2,N/2);f(x);return k};
+// Boya: üst üste saydam katmanlar, kenarda biriken renk, hafif su lekeleri.
+const boya=renk=>tuval(x=>{const p=boz(cember(R),2,.3);x.fillStyle=x.strokeStyle=renk;
+  for(let i=0;i<22;i++){x.globalAlpha=.045;yol(x,boz(p,3,.3));x.fill()}
+  x.globalAlpha=.1;for(let i=0;i<5;i++){x.lineWidth=1+i*1.6;yol(x,boz(p,3,.07));x.stroke()}
+  x.globalCompositeOperation='destination-out';x.globalAlpha=1;
+  for(let i=0;i<26;i++){const a=rs()*6.28,u=Math.sqrt(rs())*R,q=R*(.1+rs()*.32),X=Math.cos(a)*u,Y=Math.sin(a)*u,g=x.createRadialGradient(X,Y,0,X,Y,q);g.addColorStop(0,'rgba(0,0,0,.2)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(X-q,Y-q,q*2,q*2)}});
+const maske=()=>tuval(x=>{const p=boz(cember(R),2,.3);x.fillStyle='#000';for(let i=0;i<9;i++){x.globalAlpha=.28;yol(x,boz(p,3,.18));x.fill()}x.globalAlpha=1;yol(x,p.map(a=>[a[0]*.9,a[1]*.9]));x.fill()});
+
+const LB=Math.min(W*.66,H*.4,380),LY=H*.5-LB*.62,cx=W/2,cy=LY+LB*.57;
+ad.style.top=LY+LB*1.147+Math.max(18,LB*.09)+'px';
+const logo=new Image();let logoVar=false;logo.onload=()=>{logoVar=true};
+const par=['amblemA','amblemB'].map((i,n)=>{const e=document.getElementById(i).cloneNode(true);e.removeAttribute('id');e.setAttribute('fill',n?'#6ab8c9':'#1b4a66');return new XMLSerializer().serializeToString(e)}).join('');
+logo.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="488" height="560" viewBox="0 0 122 140">${par}</svg>`);
+
+let bitti=false,hazir=false,cikis=0,ilk=0;
+const kaldir=()=>{if(bitti)return;bitti=true;kok.remove()};
+const basla=()=>{if(cikis)return;cikis=performance.now();kok.classList.add('cik');setTimeout(kaldir,az?320:1150)};
+const EN_AZ=az?700:2500,DUS=300;
+window.acilis=()=>{if(hazir)return;hazir=true;setTimeout(basla,Math.max(0,EN_AZ-(performance.now()-ilk)))};
+ilk=performance.now();setTimeout(()=>window.acilis(),6500);
+kok.addEventListener('pointerdown',()=>{if(hazir||performance.now()-ilk>900)basla()});
+if(az){const b=()=>c.drawImage(logo,cx-LB/2,LY,LB,LB*1.147);logoVar?b():logo.addEventListener('load',b);kok.classList.add('sade');return}
+
+const acik=boya('#8fcbdc'),mavi=boya('#4f9dbd'),cam=boya('#5fc0d6'),m1=maske(),m2=maske();
+const ciz=(x,k,X,Y,r,don,s)=>{if(r<=0||s<=0)return;const b=r/R*N;x.save();x.globalAlpha*=s;x.translate(X,Y);x.rotate(don);x.drawImage(k,-b/2,-b/2,b,b);x.restore()};
+// [boya, x, y, yarıçap, başlangıç, süre, dönüş, yoğunluk]
+const D=[[acik,0,0,.50*cap,0,2600,.2,.6],[cam,-.46*W,-.36*H,.27*cap,220,2300,1.4,.34],[mavi,.50*W,.40*H,.27*cap,340,2300,2.5,.34],[cam,.46*W,-.30*H,.13*cap,480,2000,.8,.26],[acik,-.42*W,.36*H,.17*cap,600,2000,3.4,.5]];
+const lk=document.createElement('canvas');lk.width=LB*1.2*O;lk.height=LB*1.4*O;const l=lk.getContext('2d');l.scale(O,O);
+const L=[[m1,0,0,.95,420,1500,0],[m2,-.3,.26,.6,620,1300,1],[m1,.32,-.24,.6,740,1300,2]];
+const kare=an=>{if(bitti)return;const t=an-ilk-DUS,q=cikis?yay(an,cikis,cikis+1100):0;
+  c.globalCompositeOperation='source-over';c.clearRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(0,0,W,H);
+  for(const [k,x,y,r,b,s,d,y0] of D){const p=cik(yay(t,b,b+s));ciz(c,k,cx+x,cy+y,r*(.05+.95*p)*(1+t*.000012),d+p*.12,y0*Math.min(1,p*3.2))}
+  if(t<0){const u=1+t/DUS,v=u*u,y=cy*v,b=LB*.05;c.fillStyle='#4f9dbd';c.globalAlpha=Math.min(1,u*4);c.beginPath();c.moveTo(cx,y-b*(2+v));c.bezierCurveTo(cx+b*.3,y-b,cx+b,y-b*.5,cx+b,y);c.arc(cx,y,b,0,Math.PI);c.bezierCurveTo(cx-b,y-b*.5,cx-b*.3,y-b,cx,y-b*(2+v));c.fill();c.globalAlpha=1}
+  else{c.strokeStyle='#1b5e87';for(const g of [0,170,340]){const p=cik(yay(t,g,g+1500));if(p>0&&p<1){c.globalAlpha=.3*(1-p);c.lineWidth=1.5;c.beginPath();c.arc(cx,cy,cap*.46*p,0,7);c.stroke()}}c.globalAlpha=1}
+  if(logoVar){l.globalCompositeOperation='source-over';l.clearRect(0,0,LB*1.2,LB*1.4);
+    for(const [k,x,y,r,b,s,d] of L)ciz(l,k,LB*(.6+x),LB*(.7+y),LB*r*cik(yay(t,b,b+s)),d,1);
+    l.globalCompositeOperation='source-in';l.drawImage(logo,LB*.1,LB*.1265,LB,LB*1.147);
+    const z=1.05-.05*cik(yay(t,420,2300))+.1*yum(q);c.save();c.translate(cx,LY+LB*.5735);c.scale(z,z);c.drawImage(lk,-LB*.6,-LB*.7,LB*1.2,LB*1.4);c.restore()}
+  if(q){const p=q<.5?4*q**3:1-(-2*q+2)**3/2,r=cap*.8*p;ciz(c,mavi,cx,cy,r*1.16,.6+p*.5,.85);ciz(c,acik,cx,cy,r*1.3,2+p*.3,.7);
+    c.globalCompositeOperation='destination-out';ciz(c,m1,cx,cy,r,p*.4,1);ciz(c,m2,cx,cy,r*.97,1.7+p*.3,1)}
+  requestAnimationFrame(kare)};
+requestAnimationFrame(kare);
+})();
+
+</script>
+<header id="ust"><div class="in">
+  <button class="marka" data-a="sekme" data-id="benim" aria-label="EconFin, görevler"><svg viewBox="0 0 122 140" aria-hidden="true"><use href="#amblemA" fill="var(--amblem)"/><use href="#amblemB" fill="#6ab8c9"/></svg><span>EconFin</span></button>
+  <nav aria-label="Bölümler">
+    <button data-a="sekme" data-id="benim"><svg><use href="#i-gorev"/></svg><span>Görevler</span></button>
+    <button data-a="sekme" data-id="takvim"><svg><use href="#i-takvim"/></svg><span>Takvim</span></button>
+    <button data-a="sekme" data-id="etkinlik"><svg><use href="#i-etkinlik"/></svg><span>Etkinlikler</span></button>
+    <button data-a="sekme" data-id="tutanak"><svg><use href="#i-tutanak"/></svg><span>Tutanaklar</span></button>
+    <button data-a="sekme" data-id="uye"><svg><use href="#i-kadro"/></svg><span>Kadro</span></button>
+  </nav>
+  <button class="hesap" data-a="hesap" id="hesap" aria-label="Hesabım"></button>
+</div></header>
+<main class="in">
+  <div class="baslik"><div><h1 id="title" tabindex="-1">Görevler</h1><p id="sub">Yükleniyor…</p></div><div id="ekle"></div></div>
+  <div id="main" aria-busy="true"><div class="grup iskelet"><i></i><i></i><i></i></div></div>
+</main>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="msg" role="status" hidden></div>
+<noscript><p class="in">EconFin için tarayıcında JavaScript açık olmalı.</p></noscript>
+<script>
+window.onerror=function(m,k,l){document.getElementById('sub').textContent='Sayfa kodunda hata var: '+m+' (satır '+l+'). Index dosyası eksik yapışmış olabilir.'};
+window.kontrol=setTimeout(function(){document.getElementById('sub').textContent='Sayfa kodu başlamadı. Index dosyası eksik yapışmış olabilir, içini silip tamamını yeniden yapıştır.'},8000);
+</script>
+<script>
+const WEB={"giris":"https://script.google.com/a/macros/stu.ihu.edu.tr/s/AKfycbwWqhb7P8I-1-27Z6TO0GtYmKcjyhTLLdl7Sap1JMm9ANuo1O4cJ9w6ZamZ2S21yNZA/exec","veri":"https://script.google.com/macros/s/AKfycbycQF4ytysQVzfs57SqRGBeH3qbdcB70IAPoQfiRfFrCoNquQmLFRlBYvkOh-MyDydv/exec"};
+const SITE_FOTO={};
+{
+const $=s=>document.querySelector(s), dlg=$('#dlg'), msg=$('#msg');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mem={};
+const hafiza={al(k){try{return localStorage.getItem('kulup.'+k)??mem[k]??''}catch(e){return mem[k]??''}},yaz(k,v){mem[k]=v;try{localStorage.setItem('kulup.'+k,v)}catch(e){}}};
+const tr=s=>String(s).toLocaleLowerCase('tr');
+const sirala=(a,b)=>a.ad.localeCompare(b.ad,'tr');
+const SEKMELER=['benim','takvim','etkinlik','tutanak','uye'];
+
+let D=null, ben='', jeton=hafiza.al('jeton'), sekme=hafiza.al('sekme');
+if(!SEKMELER.includes(sekme))sekme='benim';
+let herkes=false, biten=false, gecmis=false, ara='', bekleyen=0, hata='', fotolar={}, fotoBekle=false;
+let ay=null, gunSec=null, notTaslak={}, sayfaCiz=null, kaydet=null, secilenFoto, T=null;
+
+/* Tarih */
+const iki=n=>String(n).padStart(2,'0');
+const gunStr=d=>d.getFullYear()+'-'+iki(d.getMonth()+1)+'-'+iki(d.getDate());
+const bugun=()=>gunStr(new Date());
+const gun=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fark=s=>Math.round((gun(s)-gun(bugun()))/864e5);
+const yaz=(s,o)=>gun(s).toLocaleDateString('tr-TR',o);
+const kisa=s=>yaz(s,{day:'numeric',month:'long'});
+const uzun=s=>yaz(s,{day:'numeric',month:'long',weekday:'long'});
+const kalan=s=>{const f=fark(s);return f<0?-f+' gün gecikti':f===0?'Bugün':f===1?'Yarın':f<7?f+' gün kaldı':kisa(s)};
+
+/* Sunucu */
+// WEB doluysa sayfa logolu adresten açılmıştır: kimliği Google sayfası doğrular, veri imzalı oturumla gelir.
+let oturum=WEB?hafiza.al('oturum'):'';
+const webSor=async(islem,veri)=>{
+  const bitir=new AbortController(),z=setTimeout(()=>bitir.abort(),60000);let r;
+  try{r=await(await fetch(WEB.veri,{method:'POST',body:JSON.stringify({islem,veri:veri||{},jeton,oturum}),signal:bitir.signal})).json()}
+  catch(e){throw new Error('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.')}finally{clearTimeout(z)}
+  if(r.ok)return r.sonuc;
+  const e=new Error(r.hata);e.kod=r.kod;if(e.kod==='OTURUM')oturumKapat();throw e};
+const oturumKapat=()=>{oturum='';jeton='';D=null;fotolar={};hafiza.yaz('oturum','');hafiza.yaz('jeton','');if(dlg.open)dlg.close();ciz()};
+const googleGit=()=>{const d=crypto.randomUUID();hafiza.yaz('giris',d);location.href=WEB.giris+'?giris='+d};
+const webBasla=async()=>{
+  const kod=new URLSearchParams(location.hash.slice(1)).get('giris');
+  if(kod){history.replaceState(null,'',location.pathname);const durum=hafiza.al('giris');hafiza.yaz('giris','');
+    try{oturum=(await webSor('oturumAc',{kod,durum})).oturum;hafiza.yaz('oturum',oturum)}catch(e){if(!oturum){bildir(e.message);ciz()}}}
+  if(oturum)return oku();
+  ciz();window.acilis?.();
+  // Simgeden ilk açılışta düğmeye basmadan Google'a gidilir. Safari'de gidilmez: ana ekrana bu sayfa eklenmeli, logo burada.
+  let denendi=true;try{denendi=!!sessionStorage.getItem('gidildi');sessionStorage.setItem('gidildi','1')}catch(e){}
+  if(!kod&&!denendi&&(navigator.standalone||matchMedia('(display-mode:standalone)').matches))setTimeout(googleGit,2600);
+};
+const sor=(islem,veri)=>WEB?webSor(islem,veri):new Promise((ok,no)=>{
+  if(!window.google?.script?.run)return no(new Error('Bu sayfa Google üzerinden açılmamış. Sonu /exec ile biten web uygulaması linkini aç.'));
+  if(typeof google.script.run.api!=='function')return no(new Error('Kod.gs bulunamadı. Kod.gs içeriğini yapıştırıp kaydet, sonra yeni sürüm olarak dağıt.'));
+  setTimeout(()=>no(new Error('Google 60 saniyedir yanıt vermedi. Tekrar dene ya da linki gizli sekmede aç.')),60000);
+  google.script.run
+  .withSuccessHandler(t=>{let r;try{r=JSON.parse(t)}catch(e){}if(!r)return no(new Error('Kod.gs beklenen yanıtı vermedi. İçeriğini yeniden yapıştırıp yeni sürüm olarak dağıt.'));if(r.ok)return ok(r.sonuc);const e=new Error(r.hata);e.kod=r.kod;no(e)})
+  .withFailureHandler(()=>no(new Error('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.'))).api(islem,veri||{},jeton)});
+let zaman, cikis=0;
+const bildir=t=>{msg.textContent=t;msg.hidden=false;(dlg.open&&!cikis?dlg:document.body).append(msg);clearTimeout(zaman);zaman=setTimeout(()=>{oynat(msg,[{opacity:1,transform:'none'},{opacity:0,transform:'translateY(8px)'}],200);zaman=setTimeout(()=>msg.hidden=true,180)},Math.max(4000,t.length*75))};
+const uygula=d=>{
+  if(D&&d.an<D.an)return;
+  D=d;hata='';
+  ben=d.kim.uyeId;
+  if(d.kapali){fotolar={};if(dlg.open&&sayfaCiz)kapat()}
+  if(jeton&&!d.yonetici){jeton='';hafiza.yaz('jeton','')}
+  ciz();fotoAl();
+};
+const fotoAl=async()=>{
+  if(fotoBekle||!D.uyeler.some(u=>u.foto&&!fotolar[u.foto]))return;
+  fotoBekle=true;try{fotolar=await sor('fotolar');ciz()}catch(e){}fotoBekle=false;
+};
+const oku=async()=>{try{const d=await sor('oku');if(!bekleyen)uygula(d)}catch(e){if(!D){hata=e.message;ciz()}}window.acilis?.()};
+const gonder=async(islem,veri,tamamMesaji)=>{
+  bekleyen++;
+  try{const r=await sor(islem,veri);uygula(r);if(r.uyari)bildir(r.uyari);else if(tamamMesaji)bildir(tamamMesaji);return r}
+  catch(e){bildir(e.message);if(e.kod==='YETKI'&&jeton){jeton='';hafiza.yaz('jeton','');oku()}return false}
+  finally{bekleyen--}
+};
+
+/* Seçiciler */
+const uye=id=>D.uyeler.find(u=>u.id===id);
+const etk=id=>D.etkinlikler.find(e=>e.id===id);
+const gor=id=>D.gorevler.find(g=>g.id===id);
+const tut=id=>D.tutanaklar.find(t=>t.id===id);
+const son=g=>g.sonTarih||etk(g.etkinlikId)?.tarih||'';
+const tamam=g=>g.durum==='tamam';
+const izin=g=>D.yonetici||g.uyeler.includes(ben);
+const tSira=(a,b)=>(son(a)||'9').localeCompare(son(b)||'9')||a.ad.localeCompare(b.ad,'tr');
+const eSira=(a,b)=>((a.tarih||'9')+a.saat).localeCompare((b.tarih||'9')+b.saat);
+const RUTBE=['başkan','başkan yardımcısı','sayman','yazman'];
+const rutbe=u=>{const i=RUTBE.indexOf(tr(u.unvan));return i<0?9:i};
+
+/* Parçalar */
+const ikon=(a,ek='')=>`<svg aria-hidden="true" ${ek}><use href="#i-${a}"/></svg>`;
+const harf=ad=>{const p=ad.trim().split(/\s+/);return (p[0][0]+(p.length>1?p.at(-1)[0]:'')).toLocaleUpperCase('tr')};
+const yuz=(u,c='')=>fotolar[u.foto]?`<img class="yuz ${c}" src="${esc(fotolar[u.foto])}" alt="">`:`<span class="yuz ${c}" aria-hidden="true">${esc(harf(u.ad))}</span>`;
+const bos=(b,p,d='')=>`<div class="bos"><h2>${b}</h2><p>${p}</p>${d?`<div class="row">${d}</div>`:''}</div>`;
+const bolum=(b,n,ic)=>`<section class="bolum"><h2>${b}${n!==''?`<span>${n}</span>`:''}</h2>${ic}</section>`;
+const gorevHtml=g=>{
+  const t=son(g),b=tamam(g),tek=sekme==='benim'&&!herkes&&!dlg.open&&g.uyeler.length===1&&g.uyeler[0]===ben,k=g.uyeler.map(uye).filter(Boolean),e=etk(g.etkinlikId),n=D.notlar.filter(x=>x.gorevId===g.id).length;
+  const alt=[b?(g.bitis?kisa(g.bitis.slice(0,10))+' günü bitti':'Bitti'):t?`<span class="${fark(t)<0?'red':''}">${esc(kalan(t))}</span>`:'Tarihsiz',g.durum==='devam'?'başladı':'',e?esc(e.ad):'',n?n+' not':''].filter(Boolean).join(' · ');
+  return `<div class="satir gorev ${b?'bitti':''}" data-k="${esc(g.id)}">
+  <button class="tik ${g.durum==='devam'?'devam':''}" role="checkbox" aria-checked="${b}" aria-label="${esc(g.ad)} bitti" ${izin(g)?'':'disabled title="Sadece görevin sahibi işaretleyebilir"'} data-a="isaretle" data-id="${esc(g.id)}"><i></i></button>
+  <button class="ac" data-a="gorevAc" data-id="${esc(g.id)}"><span class="orta grow"><h3><span>${esc(g.ad)}</span></h3><span class="soft">${alt}</span></span>${tek?'':k.length?`<span class="yuzler" aria-label="${esc(k.map(u=>u.ad).join(', '))}">${k.slice(0,3).map(u=>yuz(u)).join('')}${k.length>3?`<span class="yuz">+${k.length-3}</span>`:''}</span>`:'<span class="red soft" style="color:var(--red)">Sahipsiz</span>'}</button></div>`;
+};
+const gorevGrup=(l,ad='')=>`<div class="grup" data-g="${ad}">${l.map(gorevHtml).join('')}</div>`;
+const etkinlikSatir=e=>{
+  const gs=D.gorevler.filter(g=>g.etkinlikId===e.id),b=gs.filter(tamam).length;
+  return `<button class="satir" style="--girinti:76px" data-a="etkinlikAc" data-id="${esc(e.id)}"><span class="gunk">${e.tarih?`<b>${gun(e.tarih).getDate()}</b>${esc(yaz(e.tarih,{month:'short'}))}`:'Tarih yok'}</span>
+  <span class="orta"><h3>${esc(e.ad)}</h3><span class="soft">${esc([e.tur==='toplanti'?'Toplantı':'',e.saat,e.yer].filter(Boolean).join(' · ')||'Etkinlik')}</span>${gs.length?`<span class="soft">${b}/${gs.length} görev bitti</span><span class="prog"><i style="width:${100*b/gs.length}%"></i></span>`:''}</span>${ikon('ok')}</button>`;
+};
+
+/* Ekranlar */
+const kapaliEkrani=()=>bos('Bu hesap üye listesinde yok',D.kim.mail?`Kulüp üyesiysen yöneticine şu adresi ilet: <b>${esc(D.kim.mail)}</b>. Listeye eklenince burası açılır.`:'Google hesabın okunamadı. Tarayıcıda okul hesabınla giriş yapıp linki yeniden aç.','<button class="ana" data-a="yenile">Tekrar dene</button><button data-a="yonetici">Yönetici girişi</button>'+(WEB?'<button data-a="oturumCik">Başka hesapla gir</button>':''));
+const gorevEkrani=()=>{
+  // En son verilen görev üstte. Biten görevin üstü çizilir, kısa süre sonra en alttaki Bitenler'e iner.
+  const hepsi=herkes||!ben,l=D.gorevler.filter(g=>hepsi||g.uyeler.includes(ben)).reverse();
+  const inen=g=>tamam(g)&&!yeniBiten.has(g.id),a=l.filter(g=>!inen(g)),b=l.filter(inen).sort((x,y)=>y.bitis.localeCompare(x.bitis)),acik=a.filter(g=>!tamam(g)).length;
+  const s=D.etkinlikler.filter(e=>e.tarih&&fark(e.tarih)>=0).sort(eSira)[0];
+  return (s?`<button class="sirada" data-a="etkinlikAc" data-id="${esc(s.id)}"><svg viewBox="0 0 122 140" aria-hidden="true"><use href="#amblemA"/><use href="#amblemB"/></svg><b>${esc(kalan(s.tarih))}${s.saat?', '+esc(s.saat):''}</b><span class="ad">${esc(s.ad)}</span><span class="alt">${esc([fark(s.tarih)<7?uzun(s.tarih):'',s.yer].filter(Boolean).join(', '))}</span></button>`:'')
+  +(ben?`<div class="bar"><div class="secim" role="group" aria-label="Görev listesi"><button data-a="herkes" data-id="" aria-pressed="${!herkes}">Benim</button><button data-a="herkes" data-id="1" aria-pressed="${herkes}">Herkes</button></div></div>`:'')
+  +(a.length?bolum('Açık görevler',acik,gorevGrup(a,'acik')):bos(hepsi?'Açık görev yok':'Açık görevin yok',hepsi?'Yeni görev verildiğinde burada görünecek.':'Sana görev verildiğinde hem burada görünecek hem okul mailine gelecek.'))
+  +(b.length?`<section class="bolum bitenler"><div class="grup" data-g="biten"><button class="satir" id="bitenler" data-a="biten" aria-expanded="${biten}"><span class="orta"><h3>Bitenler</h3></span><span class="soft">${b.length}</span>${ikon('ok')}</button><div class="acilir ${biten?'acik':''}" ${biten?'':'inert'}><div>${b.slice(0,60).map(gorevHtml).join('')}</div></div></div></section>`:'');
+};
+const gunIcerik=t=>({e:D.etkinlikler.filter(e=>e.tarih===t).sort(eSira),g:D.gorevler.filter(g=>g.sonTarih===t).sort(tSira)});
+const takvimEkrani=()=>{
+  gunSec??=bugun();ay??=gunSec.slice(0,7);
+  const ilk=gun(ay+'-01'),bas=new Date(ilk);bas.setDate(1-(ilk.getDay()+6)%7);
+  const adet=Math.ceil(((ilk.getDay()+6)%7+new Date(ilk.getFullYear(),ilk.getMonth()+1,0).getDate())/7)*7;
+  let h='';
+  for(let i=0;i<adet;i++){
+    const d=new Date(bas);d.setDate(bas.getDate()+i);const t=gunStr(d),x=gunIcerik(t),n=x.e.length+x.g.length;
+    const nk=[...x.e.map(e=>e.tur==='toplanti'?'toplanti':'etkinlik'),...x.g.map(()=>'')].slice(0,4);
+    h+=`<button data-a="gunSec" data-id="${t}" id="g-${t}" class="${t.slice(0,7)===ay?'':'dis'}" aria-pressed="${t===gunSec}" ${t===bugun()?'aria-current="date"':''} aria-label="${esc(uzun(t))}${n?`, ${n} kayıt`:''}"><b>${d.getDate()}</b><span class="nk">${nk.map(c=>`<i class="${c}"></i>`).join('')}</span></button>`;
+  }
+  const s=gunIcerik(gunSec);
+  return `<div class="tkv"><div class="ay"><header><h2>${esc(yaz(ay+'-01',{month:'long',year:'numeric'}))}</h2><div class="row" style="gap:0"><button data-a="ayGit" data-id="-1" aria-label="Önceki ay">${ikon('geri')}</button><button data-a="ayGit" data-id="1" aria-label="Sonraki ay">${ikon('ok')}</button></div></header>
+  <div class="gunler">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(x=>`<span>${x}</span>`).join('')}${h}</div>
+  <div class="ack"><span><i class="toplanti"></i>Toplantı</span><span><i class="etkinlik"></i>Etkinlik</span><span><i></i>Görev</span></div></div>
+  <div>${bolum(gunSec===bugun()?'Bugün':esc(uzun(gunSec)),'',s.e.length||s.g.length?(s.e.length?`<div class="grup" style="margin-bottom:12px">${s.e.map(e=>`<button class="satir" style="--girinti:78px" data-a="etkinlikAc" data-id="${esc(e.id)}"><span class="saat">${esc(e.saat)||'Gün boyu'}</span><span class="orta"><h3>${esc(e.ad)}</h3><span class="soft">${esc([e.tur==='toplanti'?'Toplantı':'Etkinlik',e.yer].filter(Boolean).join(' · '))}</span></span>${ikon('ok')}</button>`).join('')}</div>`:'')+(s.g.length?gorevGrup(s.g):''):`<div class="bos"><p style="margin:0">Bu gün için kayıt yok.</p>${D.yonetici?'<div class="row"><button data-a="etkinlikYeni">Bu güne ekle</button></div>':''}</div>`)}</div></div>`;
+};
+const etkinlikEkrani=()=>{
+  if(!D.etkinlikler.length)return bos('Henüz etkinlik yok',D.yonetici?'Etkinliği oluştur, altına görevleri ekle, kişilere dağıt.':'Yöneticiler etkinlik ekleyince burada görünecek.',D.yonetici?'<button class="ana" data-a="etkinlikYeni">Etkinlik ekle</button>':'');
+  const eski=e=>e.tarih&&fark(e.tarih)<0,h=[...D.etkinlikler].sort(eSira),l=gecmis?h.filter(eski).reverse():h.filter(e=>!eski(e));
+  return `<div class="bar"><div class="secim" role="group" aria-label="Zaman"><button data-a="gecmis" data-id="" aria-pressed="${!gecmis}">Yaklaşan</button><button data-a="gecmis" data-id="1" aria-pressed="${gecmis}">Geçmiş</button></div></div>`
+  +(l.length?`<div class="grup">${l.map(etkinlikSatir).join('')}</div>`:bos(gecmis?'Geçmiş etkinlik yok':'Yaklaşan etkinlik yok',gecmis?'Tarihi geçen etkinlikler buraya taşınır.':'Tarihi geçenleri Geçmiş bölümünde bulabilirsin.'));
+};
+const tutanakEkrani=()=>{
+  const l=[...D.tutanaklar].sort((a,b)=>(b.tarih+b.saat).localeCompare(a.tarih+a.saat)),t=tutanakTaslagi();
+  return (D.yazman&&t&&!t.id?`<div class="grup bolum"><button class="satir" data-a="tutanakYeni"><span class="orta"><h3>Yarım kalan tutanağın var</h3><span class="soft">Kaldığın yerden devam et</span></span>${ikon('ok')}</button></div>`:'')
+  +(l.length?`<div class="grup">${l.map(t=>{const n=t.maddeler.reduce((s,m)=>s+m.kararlar.length,0),k=t.katilim.filter(x=>x.durum==='katildi').length;
+    return `<button class="satir" style="--girinti:76px" data-a="tutanakAc" data-id="${esc(t.id)}"><span class="gunk"><b>${gun(t.tarih).getDate()}</b>${esc(yaz(t.tarih,{month:'short'}))}</span><span class="orta"><h3>${esc(t.tanim)}</h3><span class="soft">${t.durum==='yayin'?'':'<b class="red">Taslak</b> · '}${k} katılımcı · ${n} karar</span></span>${ikon('ok')}</button>`}).join('')}</div>`
+  :bos('Henüz tutanak yok',D.yazman?'Toplantıda yoklamayı al, kararları yaz. Kişi seçtiğin kararlar yayınlayınca göreve dönüşür.':'Yazman tutanağı yayınlayınca burada okuyabilirsin.',D.yazman?'<button class="ana" data-a="tutanakYeni">Tutanak yaz</button>':''));
+};
+const kadroEkrani=()=>{
+  if(!D.uyeler.length)return bos('Üye listesi boş','Önce üyeleri ekle, sonra görev verebilirsin.');
+  const s=(a,b)=>rutbe(a)-rutbe(b)||sirala(a,b),u=[...D.uyeler].sort(s).filter(x=>tr(x.ad+' '+x.ekip+' '+x.unvan).includes(tr(ara)));
+  const y=ara?[]:u.filter(x=>rutbe(x)<9),d=u.filter(x=>!y.includes(x));
+  return (y.length?`<div class="yonetim">${y.map(x=>`<button class="kisi" data-a="uyeAc" data-id="${esc(x.id)}"><span class="foto">${fotolar[x.foto]?`<img src="${esc(fotolar[x.foto])}" alt="">`:esc(harf(x.ad))}</span><span class="ad">${esc(x.ad)}<small>${esc(x.unvan)}</small></span></button>`).join('')}</div>`:'')
+  +`<div class="bar"><input id="ara" type="search" placeholder="İsim, ekip veya unvan ara" aria-label="İsim, ekip veya unvan ara" value="${esc(ara)}"></div>`
+  +(d.length?`<div class="grup">${d.map(x=>{const n=D.gorevler.filter(g=>g.uyeler.includes(x.id)&&!tamam(g)).length;
+    return `<button class="satir" style="--girinti:70px" data-a="uyeAc" data-id="${esc(x.id)}">${yuz(x,'b')}<span class="orta"><h3>${esc(x.ad)}</h3><span class="soft">${esc([x.unvan,x.ekip].filter(Boolean).join(' · ')||'Üye')}${D.yonetici&&!x.mailVar?' · <span class="red">mail yok</span>':''}</span></span>${n?`<span class="soft">${n} açık</span>`:''}${ikon('ok')}</button>`}).join('')}</div>`:ara?'<p>Aramaya uyan kimse yok.</p>':'');
+};
+
+/* Hareket: kısa, yarıda kesilebilir; "hareketi azalt" açıksa hiç oynamaz. */
+const CIK='cubic-bezier(.23,1,.32,1)';
+const oynat=(el,k,duration=220,ek)=>{if(el&&!az.matches)return el.animate(k,{duration,easing:CIK,...ek})};
+const belir=(el,y=6)=>oynat(el,[{opacity:0,transform:`translateY(${y}px)`},{opacity:1,transform:'none'}],200);
+const secimKay=(yon)=>oynat($('#main .secim [aria-pressed=true]'),[{transform:`translateX(${yon*100}%)`},{transform:'none'}],240,{pseudoElement:'::before'});
+let sonH='',sonSekme='';
+const satirlar=m=>[...m.querySelectorAll('[data-g]')].map(g=>{const r=g.getBoundingClientRect();return{g,ad:g.dataset.g,h:r.height,s:[...g.querySelectorAll('[data-k]')].map(x=>({x,k:x.dataset.k,y:x.getBoundingClientRect().top-r.top}))}});
+// Ekranı yeniler. Görev listesinde satırlar sıçramaz, eski yerinden yeni yerine kayar.
+const koy=(m,h)=>{
+  if(h===sonH)return;
+  const eski=sekme==='benim'&&sonSekme===sekme&&sonH&&!az.matches?satirlar(m):null;
+  m.innerHTML=sonH=h;sonSekme=sekme;
+  if(eski)for(const n of satirlar(m)){
+    const o=eski.find(e=>e.ad===n.ad);
+    if(!o){belir(n.g);continue}
+    if(Math.abs(o.h-n.h)>1)oynat(n.g,[{height:o.h+'px'},{height:n.h+'px'}],260);
+    for(const a of n.s){const b=o.s.find(e=>e.k===a.k);if(!b)belir(a.x,-8);else if(Math.abs(b.y-a.y)>1)oynat(a.x,[{transform:`translateY(${b.y-a.y}px)`},{transform:'none'}],260)}
+  }
+};
+const ciz=()=>{
+  const m=$('#main');
+  if(WEB&&!oturum){sonH='';document.body.classList.add('kapali');m.removeAttribute('aria-busy');$('#ekle').innerHTML='';$('#sub').hidden=true;$('#title').textContent='';m.innerHTML=`<div class="girisek"><svg viewBox="0 0 122 140" aria-hidden="true"><use href="#amblemA" fill="var(--amblem)"/><use href="#amblemB" fill="#6ab8c9"/></svg><h2>EconFin</h2><p>Okul hesabınla gir. Google seni tanır, kod istemez.</p><button class="ana" data-a="google">Google ile gir</button>${navigator.standalone||matchMedia('(display-mode:standalone)').matches?'':`<p class="kucuk">${/Android/i.test(navigator.userAgent)?'Ana ekrana eklemek için Chrome\'da üç nokta, ardından "Ana ekrana ekle".':'Ana ekrana eklemek için Safari\'de Paylaş, ardından "Ana Ekrana Ekle".'}</p>`}</div>`;return}
+  if(!D){if(hata){sonH='';$('#sub').textContent='Veriler yüklenemedi.';m.innerHTML=bos('Bağlanamadık',esc(hata),'<button class="ana" data-a="yenile">Tekrar dene</button>')}return}
+  const u=ben&&uye(ben),a=document.activeElement,odak=a&&m.contains(a)&&a.id,yer=odak&&a.selectionStart;
+  m.removeAttribute('aria-busy');
+  $('#hesap').innerHTML=u?yuz(u,''):`<span class="yuz" aria-hidden="true">${D.yonetici?'YK':'?'}</span>`;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.id===sekme?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const acik=u?D.gorevler.filter(g=>g.uyeler.includes(ben)&&!tamam(g)).length:D.gorevler.filter(g=>!tamam(g)).length;
+  const[b,s]={benim:[u?'Merhaba '+u.ad.split(' ')[0]:'Görevler',u?(acik?acik+' açık görevin var.':'Bekleyen görevin yok.'):acik+' açık görev var.'],
+    takvim:['Takvim','Toplantılar, etkinlikler ve son tarihler'],etkinlik:['Etkinlikler',''],tutanak:['Tutanaklar','Toplantı kararları'],uye:['Kadro',D.uyeler.length+' kişi']}[sekme];
+  document.body.classList.toggle('kapali',!!D.kapali);
+  if(D.kapali){$('#title').textContent='Sadece üyelere açık';$('#sub').hidden=true;$('#ekle').innerHTML='';sonH='';m.innerHTML=kapaliEkrani();return}
+  $('#title').textContent=b;$('#sub').textContent=s;$('#sub').hidden=!s;
+  const e={benim:D.yonetici&&['gorevYeni','Görev ver'],takvim:D.yonetici&&['etkinlikYeni','Ekle'],etkinlik:D.yonetici&&['etkinlikYeni','Ekle'],tutanak:D.yazman&&['tutanakYeni','Tutanak yaz'],uye:D.yonetici&&['uyeEkle','Üye ekle']}[sekme];
+  $('#ekle').innerHTML=e?`<button class="ana" data-a="${e[0]}">${e[1]}</button>`:'';
+  koy(m,{benim:gorevEkrani,takvim:takvimEkrani,etkinlik:etkinlikEkrani,tutanak:tutanakEkrani,uye:kadroEkrani}[sekme]());
+  if(odak){const x=document.getElementById(odak);if(x){x.focus({preventScroll:true});try{x.setSelectionRange(yer,yer)}catch(h){}}}
+  if(dlg.open&&!cikis&&sayfaCiz)sayfaCiz();
+};
+const sekmeAc=s=>{const yeni=s!==sekme;sekme=s;ara='';hafiza.yaz('sekme',s);ciz();scrollTo(0,0);if(yeni)belir($('#main'));$('#title').focus({preventScroll:true})};
+
+/* Pencereler */
+const az=matchMedia('(prefers-reduced-motion:reduce)'), genis=matchMedia('(min-width:760px)'), EGRI='cubic-bezier(.32,.72,0,1)';
+let sonD='';
+const ac=(h,tam)=>{sonD=h;if(cikis){clearTimeout(cikis);cikis=0;dlg.getAnimations({subtree:true}).forEach(a=>a.cancel());dlg.close()}document.body.append(msg);dlg.classList.toggle('tam',!!tam);dlg.innerHTML=h;if(!dlg.open)dlg.showModal()};
+// Pencere geldiği yoldan çıkar; parmakla çekilmişse bırakıldığı yerden devam eder.
+const kapat=()=>{
+  document.body.append(msg);sayfaCiz=null;if(!dlg.open||cikis)return;
+  if(az.matches)return dlg.close();
+  const y=dlg.style.transform||'none';dlg.style.transform='';
+  const a=dlg.animate(genis.matches?[{transform:'none',opacity:1},{transform:'translateY(16px)',opacity:0}]:[{transform:y},{transform:'translateY(100%)'}],{duration:genis.matches?150:240,easing:EGRI,fill:'forwards'});
+  const p=dlg.animate([{opacity:1},{opacity:0}],{duration:genis.matches?150:240,easing:'ease',fill:'forwards',pseudoElement:'::backdrop'});
+  cikis=setTimeout(()=>{cikis=0;dlg.close();a.cancel();p.cancel()},genis.matches?140:230);
+};
+{
+  let bas=null,iz=[];
+  const birak=e=>{
+    if(!bas)return;const d=e.clientY-bas.y,ilk=iz[0],v=e.timeStamp>ilk.t?(e.clientY-ilk.y)/(e.timeStamp-ilk.t)*1000:0;bas=null;
+    // Hareketin varacağı yer: hızlı bir itiş kısa mesafede de kapatır.
+    if(e.type==='pointerup'&&sayfaCiz&&d>10&&d+v/1000*.99/.01>dlg.offsetHeight*.4)return kapat();
+    const y=dlg.style.transform;dlg.style.transform='';if(y)dlg.animate([{transform:y},{transform:'none'}],{duration:300,easing:EGRI});
+  };
+  dlg.addEventListener('pointerdown',e=>{if(genis.matches||cikis||!e.target.closest('.dust')||e.target.closest('button'))return;bas={y:e.clientY};iz=[{y:e.clientY,t:e.timeStamp}];dlg.setPointerCapture(e.pointerId)});
+  dlg.addEventListener('pointermove',e=>{if(!bas)return;iz.push({y:e.clientY,t:e.timeStamp});iz=iz.filter(x=>e.timeStamp-x.t<100);
+    const d=e.clientY-bas.y,h=dlg.offsetHeight;dlg.style.transform=`translateY(${sayfaCiz&&d>0?d:Math.max(0,d)*h*.55/(h+.55*Math.abs(d))*.4}px)`});
+  dlg.addEventListener('pointerup',birak);dlg.addEventListener('pointercancel',birak);
+}
+const pencere=(baslik,govde,dugme,fn,sil,sonra)=>{
+  sayfaCiz=null;kaydet=fn;
+  ac(`<form data-f="pencere" novalidate><div class="dust" style="margin-bottom:-4px"><button type="button" class="duz" data-a="kapat">Vazgeç</button><h2 id="dt">${esc(baslik)}</h2><button class="ana2">${esc(dugme)}</button></div>${govde}${sil?`<button type="button" class="sil" data-a="${sil[0]}" data-id="${esc(sil[1])}">${sil[2]}</button>`:''}</form>`);
+  dlg.scrollTop=0;sonra?.();
+};
+const detay=(baslik,fn,duzenle)=>{
+  kaydet=null;
+  sayfaCiz=()=>{
+    const i=dlg.contains(document.activeElement)&&document.activeElement.id,h=fn();
+    if(h===null)return kapat();
+    const y=dlg.scrollTop;
+    const yeni=`<div class="dust">${duzenle?`<button class="duz" data-a="${duzenle[0]}" data-id="${esc(duzenle[1])}">Düzenle</button>`:'<span></span>'}<h2 id="dt">${esc(baslik)}</h2><button class="ana2" data-a="kapat">Kapat</button></div><div class="detay">${h}</div>`;
+    if(dlg.open&&!cikis&&yeni===sonD)return;
+    ac(yeni);
+    dlg.scrollTop=y;if(i){const x=document.getElementById(i);x?.focus();if(x?.setSelectionRange)x.setSelectionRange(x.value.length,x.value.length)}
+  };
+  sayfaCiz();dlg.scrollTop=0;
+};
+const alan=(ad,et,deger='',ek='',ip='')=>`<label class="al">${et}<input name="${ad}" id="f-${ad}" value="${esc(deger)}" ${ek}>${ip?`<span class="ip">${ip}</span>`:''}</label>`;
+const metin=(ad,et,deger='',ek='',ip='')=>`<label class="al">${et}<textarea name="${ad}" id="f-${ad}" ${ek}>${esc(deger)}</textarea>${ip?`<span class="ip">${ip}</span>`:''}</label>`;
+const anahtar=(ad,et,acik)=>`<label class="anahtar"><span>${et}</span><input type="checkbox" role="switch" name="${ad}" ${acik?'checked':''}></label>`;
+const onay=(b,t,dugme,fn)=>pencere(b,`<p style="padding:6px 0 10px">${esc(t)}</p>`,dugme,fn);
+const cipler=(ad,secili,ek='')=>`<div class="cipler">${[...D.uyeler].sort(sirala).map(u=>`<label class="cip" data-ad="${esc(tr(u.ad+' '+u.ekip))}"><input type="checkbox" name="${ad}" value="${esc(u.id)}" ${secili?.includes(u.id)?'checked':''} ${ek}>${yuz(u)}<span>${esc(u.ad)}</span></label>`).join('')}</div>`;
+
+const gorevPenceresi=(g,eid)=>{
+  const e=eid&&etk(eid);
+  pencere(g?'Görevi düzenle':'Yeni görev',alan('ad','Görev',g?.ad,'required maxlength="120" autocomplete="off" placeholder="Örneğin afişi hazırla"')
+  +`<fieldset><legend>Kim yapacak?</legend>${D.uyeler.length>8?'<input id="kisiAra" type="search" placeholder="İsim ara" aria-label="İsim ara">':''}${D.uyeler.length?cipler('uyeler',g?.uyeler):'<p class="soft">Önce Kadro bölümünden üye ekle.</p>'}<span class="ip">Seçtiğin kişinin okul mailine bildirim gider, görev takvimine eklenir.</span></fieldset>`
+  +(g?'':`<label class="al">Etkinlik<select name="etkinlikId"><option value="">Etkinliğe bağlı değil</option>${[...D.etkinlikler].sort(eSira).filter(x=>!x.tarih||fark(x.tarih)>=0||x.id===eid).map(x=>`<option value="${esc(x.id)}" ${x.id===eid?'selected':''}>${esc(x.ad)}</option>`).join('')}</select></label>`)
+  +alan('sonTarih','Son tarih',g?.sonTarih,'type="date"',e?.tarih?'Boş bırakırsan etkinlik günü geçerli olur.':'')+metin('detay','Açıklama',g?.detay,'maxlength="1000"'),
+  'Kaydet',f=>gonder('gorevKaydet',{id:g?.id,etkinlikId:f.get('etkinlikId'),ad:f.get('ad'),detay:f.get('detay'),sonTarih:f.get('sonTarih'),uyeler:f.getAll('uyeler')},g?'Görev güncellendi.':f.getAll('uyeler').length?'Görev verildi, mail gönderildi.':'Görev kaydedildi.'),g&&['gorevSil',g.id,'Görevi sil']);
+};
+const etkinlikPenceresi=e=>pencere(e?'Düzenle':'Takvime ekle',
+  `<div class="secim" role="radiogroup" aria-label="Tür"><label><input type="radio" name="tur" value="etkinlik" ${e?.tur==='toplanti'?'':'checked'}>Etkinlik</label><label><input type="radio" name="tur" value="toplanti" ${e?.tur==='toplanti'?'checked':''}>Toplantı</label></div>`
+  +`<label class="al"><span id="adEtiket">${e?.tur==='toplanti'?'Toplantı adı':'Etkinlik adı'}</span><input name="ad" id="f-ad" value="${esc(e?.ad||'')}" required maxlength="120" autocomplete="off"></label>`
+  +`<fieldset><legend class="cift">Kimler davetli?<button type="button" class="duz" data-a="herkesiSec">Herkesi seç</button></legend>${D.uyeler.length>8?'<input id="kisiAra" type="search" placeholder="İsim ara" aria-label="İsim ara">':''}${D.uyeler.length?cipler('davet',e?.davet):'<p class="soft">Önce Kadro bölümünden üye ekle.</p>'}<span class="ip" id="davetSayi"></span></fieldset>`
+  +alan('tarih','Tarih',e?e.tarih:sekme==='takvim'?gunSec:'','type="date"')
+  +`<div class="iki">${alan('saat','Başlangıç',e?.saat,'type="time"')}${alan('bitisSaat','Bitiş',e?.bitisSaat,'type="time"')}</div>`+alan('yer','Yer',e?.yer,'maxlength="120"')+metin('aciklama','Açıklama',e?.aciklama,'maxlength="1000"')
+  +(!e&&D.gorevler.some(g=>g.etkinlikId)?`<label class="al">Görevleri eski bir etkinlikten kopyala<select name="kopya"><option value="">Kopyalama</option>${[...D.etkinlikler].sort(eSira).reverse().filter(x=>D.gorevler.some(g=>g.etkinlikId===x.id)).map(x=>`<option value="${esc(x.id)}">${esc(x.ad)}</option>`).join('')}</select></label>${anahtar('kopyaKisiler','Kişileri de kopyala')}`:''),
+  'Kaydet',f=>gonder('etkinlikKaydet',{...Object.fromEntries(f),id:e?.id,davet:f.getAll('davet'),kopyaKisiler:!!f.get('kopyaKisiler')},f.getAll('davet').some(x=>!e?.davet.includes(x))?'Kaydedildi, davet gönderildi.':'Kaydedildi.'),e&&['etkinlikSil',e.id,'Sil'],davetSay);
+const davetSay=()=>{const k=[...dlg.querySelectorAll('[name=davet]')],n=k.filter(x=>x.checked).length;$('#davetSayi').textContent=n?`${n} kişi seçildi. Davet okul maillerine gider, takvimlerine eklenir.`:'Birden fazla kişi seçebilirsin. Seçtiğin kişiye mail gider, takvimine eklenir.';dlg.querySelector('[data-a=herkesiSec]').textContent=n&&n===k.length?'Seçimi kaldır':'Herkesi seç'};
+
+const gorevDetay=id=>detay('Görev',()=>{
+  const g=gor(id);if(!g)return null;
+  const t=son(g),e=etk(g.etkinlikId),k=g.uyeler.map(uye).filter(Boolean),ns=D.notlar.filter(n=>n.gorevId===id),tt=g.tutanakId&&tut(g.tutanakId);
+  return `<h3>${esc(g.ad)}</h3>${izin(g)?`<div class="secim" role="group" aria-label="Durum">${[['','Bekliyor'],['devam','Başladım'],['tamam','Bitti']].map(([d,a])=>`<button data-a="durum" data-id="${esc(id)}" data-d="${d}" id="d-${d}" aria-pressed="${g.durum===d}">${a}</button>`).join('')}</div>`:''}
+  ${g.detay?`<p class="bil">${esc(g.detay)}</p>`:''}
+  <dl class="grup tablo"><div><dt>Son tarih</dt><dd>${t?`${esc(uzun(t))}${tamam(g)?'':`<br><span class="${fark(t)<0?'red':'soft'}">${esc(kalan(t))}</span>`}`:'Belirtilmedi'}</dd></div>${e?`<div><dt>Etkinlik</dt><dd>${esc(e.ad)}</dd></div>`:''}${tamam(g)?`<div><dt>Bitiren</dt><dd>${esc(g.bitiren)}</dd></div>`:''}${tt?`<div><dt>Karar</dt><dd><button class="duz" style="padding:0;min-height:0;text-align:start" data-a="tutanakAc" data-id="${esc(tt.id)}">${esc(kisa(tt.tarih))} tutanağı</button></dd></div>`:''}</dl>
+  <div class="grup">${k.map(u=>`<div class="satir" style="--girinti:58px">${yuz(u)}<span class="orta">${esc(u.ad)}</span></div>`).join('')||'<p class="satir red">Kimseye verilmedi</p>'}</div>
+  <section><h2 style="margin:0 4px 10px">Notlar</h2><div class="grup">${ns.map(n=>`<div class="not"><div class="grow"><p>${esc(n.metin)}</p><span class="soft">${esc(n.yazan)}, ${esc(kisa(n.zaman.slice(0,10)))} ${esc(n.zaman.slice(11))}</span></div>${D.yonetici||n.uyeId===ben?`<button class="sil" data-a="notSil" data-id="${esc(n.id)}">Sil</button>`:''}</div>`).join('')}
+  ${ben?`<form class="notyaz" data-f="not" data-id="${esc(id)}"><input id="not" data-taslak="${esc(id)}" value="${esc(notTaslak[id])}" maxlength="1000" placeholder="Not yaz" aria-label="Not" autocomplete="off"><button>Ekle</button></form>`:ns.length?'':'<p class="satir soft">Henüz not yok.</p>'}</div></section>`;
+},D.yonetici&&['gorev',id]);
+const etkinlikDetay=id=>detay(etk(id).tur==='toplanti'?'Toplantı':'Etkinlik',()=>{
+  const e=etk(id);if(!e)return null;
+  const gs=D.gorevler.filter(g=>g.etkinlikId===id).sort((a,b)=>tamam(a)-tamam(b)||tSira(a,b));
+  return `<h3>${esc(e.ad)}</h3>${e.aciklama?`<p class="bil">${esc(e.aciklama)}</p>`:''}<dl class="grup tablo"><div><dt>Tarih</dt><dd>${e.tarih?esc(uzun(e.tarih)):'Belirtilmedi'}</dd></div>${e.saat?`<div><dt>Saat</dt><dd>${esc(e.saat+(e.bitisSaat?' - '+e.bitisSaat:''))}</dd></div>`:''}${e.yer?`<div><dt>Yer</dt><dd>${esc(e.yer)}</dd></div>`:''}${e.davet.length?`<div><dt>Davetliler</dt><dd>${e.davet.length===D.uyeler.length?'Herkes':esc(e.davet.map(uye).filter(Boolean).map(u=>u.ad).join(', '))}</dd></div>`:''}</dl>
+  ${gs.length?gorevGrup(gs):'<p class="soft">Bu kayda bağlı görev yok.</p>'}
+  <div class="altbar">${D.yonetici?`<button class="ana" data-a="gorevYeni" data-id="${esc(id)}">Görev ver</button>`:''}${D.yazman&&e.tur==='toplanti'?`<button data-a="tutanakYeni" data-id="${esc(id)}">Tutanak yaz</button>`:''}${gs.length?`<button data-a="kopyala" data-id="${esc(id)}">Listeyi kopyala</button>`:''}</div>`;
+},D.yonetici&&['etkinlik',id]);
+const uyeDetay=id=>detay('Üye',()=>{
+  const u=uye(id);if(!u)return null;
+  // Biten görev kaybolmaz, üstü çizili olarak yerinde kalır; son 7 günden eskisi gösterilmez.
+  const gs=D.gorevler.filter(g=>g.uyeler.includes(id)&&!(tamam(g)&&(!g.bitis||fark(g.bitis.slice(0,10))<-7))).reverse();
+  return `<div class="fotosec">${yuz(u,'x')}<div><h2>${esc(u.ad)}</h2><p class="soft">${esc([u.unvan,u.ekip].filter(Boolean).join(' · ')||'Üye')}</p>${D.yonetici?`<p class="soft">${esc(u.mail)||'<span class="red">Okul maili yazılmadı</span>'}</p>`:''}</div></div>
+  ${gs.length?gorevGrup(gs):'<p class="soft">Açık görevi yok.</p>'}${D.yonetici||id===ben?`<div class="altbar"><button data-a="foto" data-id="${esc(id)}">${u.foto?'Fotoğrafı değiştir':'Fotoğraf ekle'}</button>${D.devir&&tr(u.unvan)==='başkan'?'<button data-a="devret">Başkanlığı devret</button>':''}</div>`:''}`;
+},D.yonetici&&['uye',id]);
+
+/* Fotoğraf: telefonda küçültülür, kare kırpılır */
+const kucult=dosya=>new Promise((ok,no)=>{
+  const u=URL.createObjectURL(dosya),i=new Image();
+  i.onload=()=>{const k=Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=400;
+    c.getContext('2d').drawImage(i,(i.width-k)/2,(i.height-k)*.25,k,k,0,0,400,400);URL.revokeObjectURL(u);
+    let q=.86,v;do{v=c.toDataURL('image/jpeg',q);q-=.1}while(v.length>44000&&q>.2);ok(v)};
+  i.onerror=()=>no(new Error('Bu dosya açılamadı. JPG veya PNG bir fotoğraf seç.'));i.src=u;
+});
+const fotoPenceresi=async id=>{
+  if(WEB&&D.yonetici&&!Object.keys(SITE_FOTO).length)try{Object.assign(SITE_FOTO,await sor('siteFoto'))}catch(e){}
+  const u=uye(id);secilenFoto=undefined;
+  pencere('Fotoğraf',`<div class="fotosec"><div id="onizle">${yuz(u,'x')}</div><label class="al grow">Telefondan seç<input type="file" id="dosya" accept="image/*"></label></div>`
+  +(D.yonetici?`<fieldset><legend>Ya da eski sitedeki kadro fotoğraflarından seç</legend><div class="galeri">${Object.keys(SITE_FOTO).map(k=>`<button type="button" data-a="siteFoto" data-id="${esc(k)}" aria-pressed="false"><img src="${SITE_FOTO[k]}" alt="">${esc(k)}</button>`).join('')}</div></fieldset>`:''),
+  'Kaydet',f=>{if(secilenFoto===undefined){bildir('Önce bir fotoğraf seç.');return false}return gonder('fotoKaydet',{hedefId:id,veri:secilenFoto},'Fotoğraf kaydedildi.')},u.foto&&['fotoSil',id,'Fotoğrafı kaldır']);
+};
+
+/* Tutanak yazma */
+const tutanakTaslagi=()=>{try{return JSON.parse(hafiza.al('tutanak')||'null')}catch(e){return null}};
+const taslakYaz=()=>hafiza.yaz('tutanak',T?JSON.stringify(T):'');
+const yeniTutanak=e=>({id:'',tarih:e?.tarih||bugun(),saat:e?.saat||'',tanim:e?.ad||'Haftalık Toplantı',birim:D.kulup,yer:e?.yer||'',katilim:{},durum:'taslak',
+  maddeler:['Açılış ve yoklama','Gündem','Ekip gündemleri','Dilek ve temenniler','Kapanış'].map(b=>({baslik:b,metin:'',kararlar:[]}))});
+const KAT=[['katildi','Katıldı'],['mazeretli','Mazeretli'],['katilmadi','Katılmadı']];
+const tutanakCiz=()=>{
+  const y=dlg.scrollTop;sayfaCiz=null;kaydet=null;
+  const t=(yol,et,deger,ek='')=>`<label class="al">${et}<input data-y="${yol}" value="${esc(deger)}" ${ek}></label>`;
+  ac(`<div class="dust"><button class="duz" data-a="tutanakKapat">Kapat</button><h2 id="dt">${'Haftalık toplantı tutanağı'}</h2><span></span></div>
+  <div class="detay"><div class="iki">${t('tarih','Tarih',T.tarih,'type="date"')}${t('saat','Saat',T.saat,'type="time"')}</div>${t('tanim','Toplantı tanımı',T.tanim,'maxlength="120"')}<div class="iki">${t('birim','Birim',T.birim,'maxlength="120"')}${t('yer','Toplantı yeri',T.yer,'maxlength="120"')}</div>
+  <section class="bolum" style="margin:0"><h2>Yoklama<button class="duz" data-a="hepsiGeldi">Hepsi katıldı</button></h2><div class="grup">${[...D.uyeler].sort((a,b)=>rutbe(a)-rutbe(b)||sirala(a,b)).map(u=>`<div class="satir yok" style="display:grid"><div class="row">${yuz(u)}<h3>${esc(u.ad)}</h3></div><div class="secim" role="radiogroup" aria-label="${esc(u.ad)}">${KAT.map(([d,a])=>`<label><input type="radio" name="k-${esc(u.id)}" data-y="katilim.${esc(u.id)}" value="${d}" ${T.katilim[u.id]===d?'checked':''}>${a}</label>`).join('')}</div></div>`).join('')||'<p class="satir">Önce Kadro bölümünden üye eklenmeli.</p>'}</div></section>
+  <section class="bolum" style="margin:0"><h2>Gündem ve kararlar</h2><div style="display:grid;gap:12px">${T.maddeler.map((m,i)=>`<div class="madde"><input data-y="maddeler.${i}.baslik" value="${esc(m.baslik)}" maxlength="160" placeholder="Madde başlığı" aria-label="${i+1}. madde başlığı"><textarea data-y="maddeler.${i}.metin" maxlength="4000" placeholder="Neler konuşuldu?" aria-label="${i+1}. madde görüşmeleri">${esc(m.metin)}</textarea>
+    ${m.kararlar.map((k,j)=>`<div class="karar"><textarea data-y="maddeler.${i}.kararlar.${j}.metin" id="k-${i}-${j}" maxlength="600" placeholder="Alınan karar" aria-label="Karar">${esc(k.metin)}</textarea>${k.gorevId?`<p class="soft">${gor(k.gorevId)?'Göreve dönüştü.':'Görevi silinmiş.'} Kişi ve tarihi Görevler bölümünden değiştir.</p>`:`<details ${k.acik?'open':''}><summary data-a="sorumlu" data-id="${i}.${j}">${k.uyeler.length?'Sorumlu: '+esc(k.uyeler.map(uye).filter(Boolean).map(u=>u.ad).join(', ')):'Sorumlu seç'}</summary>${cipler(`s-${i}-${j}`,k.uyeler,`data-s="${i}.${j}"`)}</details><label class="al">Son tarih<input type="date" data-y="maddeler.${i}.kararlar.${j}.sonTarih" value="${esc(k.sonTarih)}"></label>`}<div><button class="duz sil" data-a="kararSil" data-id="${i}.${j}">Kararı çıkar</button></div></div>`).join('')}
+    <div class="row"><button data-a="kararEkle" data-id="${i}">Karar ekle</button><span class="grow"></span><button class="duz sil" data-a="maddeSil" data-id="${i}">Maddeyi sil</button></div></div>`).join('')}<button data-a="maddeEkle">Madde ekle</button></div></section>
+  <p class="soft">Yayınlayınca sorumlusu olan her karar göreve dönüşür ve kişiye mail gider.</p>
+  <div class="altbar"><button class="ana" data-a="tutanakKaydet" data-id="1">${T.durum==='yayin'?'Kaydet':'Yayınla'}</button>${T.durum==='yayin'?'':'<button data-a="tutanakKaydet" data-id="">Taslak olarak kaydet</button>'}</div>${T.id?`<button class="sil" data-a="tutanakSil" data-id="${esc(T.id)}">Tutanağı sil</button>`:'<button class="sil" data-a="tutanakSifirla">Yazdıklarımı temizle</button>'}</div>`,true);
+  dlg.scrollTop=y;
+};
+const tutanakDetay=id=>detay('Haftalık toplantı tutanağı',()=>{
+  const t=tut(id);if(!t)return null;
+  const g=d=>t.katilim.filter(k=>k.durum===d).map(k=>esc(k.ad)).join(', ');
+  return `<h3>${esc(t.tanim)}</h3><dl class="grup tablo"><div><dt>Tarih</dt><dd>${esc(uzun(t.tarih))}${t.saat?', '+esc(t.saat):''}</dd></div><div><dt>Birim</dt><dd>${esc(t.birim)}</dd></div>${t.yer?`<div><dt>Yer</dt><dd>${esc(t.yer)}</dd></div>`:''}${KAT.map(([d,a])=>g(d)?`<div><dt>${a}</dt><dd>${g(d)}</dd></div>`:'').join('')}<div><dt>Yazan</dt><dd>${esc(t.yazan)}</dd></div></dl>
+  <ol class="grup oku">${t.maddeler.map((m,i)=>`<li><span class="no">${i+1}</span><div><h3>${esc(m.baslik)}</h3>${m.metin?`<p>${esc(m.metin)}</p>`:''}${m.kararlar.length?`<ul>${m.kararlar.map(k=>{const s=k.uyeler.map(uye).filter(Boolean).map(u=>u.ad).join(', ');return `<li>${esc(k.metin)}${s||k.sonTarih?`<br><span class="soft">${esc([s,k.sonTarih&&'son tarih '+kisa(k.sonTarih)].filter(Boolean).join(' · '))}</span>`:''}</li>`}).join('')}</ul>`:''}</div></li>`).join('')}</ol>
+  <div class="altbar"><button class="ana" data-a="pdf" data-id="${esc(id)}">PDF indir</button>${D.yazman&&t.durum==='yayin'?`<button data-a="tutanakGonder" data-id="${esc(id)}">Üyelere mail at</button>`:''}</div>`;
+},D.yazman&&['tutanak',id]);
+
+const panoya=async t=>{
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';(dlg.open?dlg:document.body).append(x);x.select();
+  let r=false;try{r=document.execCommand('copy')}catch(e){}x.remove();return r;
+};
+const yeniBiten=new Map();
+const satiri=id=>document.querySelector(`#main [data-g=acik] [data-k="${CSS.escape(id)}"]`);
+// Çizgi çekilir, görev kısa süre yerinde durur, sonra silinip Bitenler'e iner.
+const bitir=id=>{
+  const in_=()=>{yeniBiten.delete(id);if(sekme==='benim')ciz()};
+  yeniBiten.set(id,setTimeout(()=>{oynat(satiri(id),[{opacity:1},{opacity:0}],170,{fill:'forwards'});yeniBiten.set(id,setTimeout(in_,160))},1300));
+};
+const durumYaz=async(id,d)=>{
+  clearTimeout(yeniBiten.get(id));yeniBiten.delete(id);if(d==='tamam')bitir(id);
+  const g=gor(id),ad=uye(ben)?.ad||'Yönetici';
+  D={...D,gorevler:D.gorevler.map(x=>x===g?{...g,durum:d,bitiren:d==='tamam'?ad:'',bitis:d==='tamam'?bugun():''}:x)};ciz();
+  if(d==='tamam')document.querySelectorAll(`[data-k="${CSS.escape(id)}"]`).forEach(x=>x.classList.add('simdi'));
+  if(!await gonder('isaretle',{gorevId:id,durum:d},d==='tamam'?'Görev bitti olarak işaretlendi.':'')){D={...D,gorevler:D.gorevler.map(x=>x.id===id?g:x)};ciz()}
+};
+const iki_=id=>id.split('.').map(Number);
+
+const is={
+  sekme:id=>sekmeAc(id), yenile:()=>{hata='';oku()}, kapat,
+  herkes(id){if(herkes===!!id)return;herkes=!!id;ciz();secimKay(id?-1:1)},
+  biten(){biten=!biten;const b=$('#bitenler'),k=b.nextElementSibling;b.setAttribute('aria-expanded',biten);k.classList.toggle('acik',biten);k.inert=!biten;sonH=gorevEkrani()},
+  gecmis(id){if(gecmis===!!id)return;gecmis=!!id;ciz();secimKay(id?-1:1);belir($('#main>.grup,#main>.bos'))},
+  gunSec(id){if(gunSec===id)return;gunSec=id;ay=id.slice(0,7);ciz();belir($('.tkv>div:last-child'),4);document.getElementById('g-'+id)?.focus({preventScroll:true})},
+  ayGit(n){const d=gun(ay+'-01');d.setMonth(d.getMonth()+Number(n));ay=gunStr(d).slice(0,7);gunSec=bugun().startsWith(ay)?bugun():ay+'-01';ciz();oynat($('.gunler'),[{opacity:0,transform:`translateX(${n*14}px)`},{opacity:1,transform:'none'}],220);$(`[data-a=ayGit][data-id="${n}"]`).focus({preventScroll:true})},
+  hesap(){
+    if(!D)return;
+    detay('Hesabım',()=>{const u=ben&&uye(ben);
+      return `${u?`<div class="fotosec">${yuz(u,'x')}<div><h2>${esc(u.ad)}</h2><p class="soft">${esc(D.kim.mail||[u.unvan,u.ekip].filter(Boolean).join(' · '))}</p></div></div>`:`<p>${D.kim.sahip?'Kulüp hesabıyla açtın, yönetici yetkin var.':D.yonetici?'Yönetici olarak giriş yaptın.':'Bu hesap üye listesinde yok.'}</p>`}
+      <div class="grup">${D.devir?`<button class="satir" data-a="devret"><span class="orta">Başkanlığı devret</span>${ikon('ok')}</button>`:''}${u?`<button class="satir" data-a="foto" data-id="${esc(ben)}"><span class="orta">${u.foto?'Fotoğrafımı değiştir':'Fotoğraf ekle'}</span>${ikon('ok')}</button>`:''}${D.anaEkran&&!WEB?`<button class="satir" data-a="anaEkran"><span class="orta">Ana ekrana ekle</span>${ikon('ok')}</button>`:''}${jeton?`<button class="satir sil" data-a="cikis"><span class="orta">Yönetici çıkışı</span></button>`:D.yonetici?'':`<button class="satir" data-a="yonetici"><span class="orta">Yönetici girişi</span>${ikon('ok')}</button>`}${WEB?'<button class="satir sil" data-a="oturumCik"><span class="orta">Bu telefondan çıkış yap</span></button>':''}</div>`});
+  },
+  google:googleGit, oturumCik:oturumKapat,
+  anaEkran(){window.open(D.anaEkran,'_blank')},
+  cikis(){jeton='';hafiza.yaz('jeton','');kapat();oku()},
+  yonetici:()=>pencere('Yönetici girişi',alan('sifre','Şifre','','type="password" required autocomplete="current-password"'),'Giriş yap',async f=>{
+    try{const r=await sor('giris',{sifre:f.get('sifre')});jeton=r.jeton;hafiza.yaz('jeton',jeton);uygula(await sor('oku'));return true}catch(e){bildir(e.message);return false}}),
+  isaretle:id=>durumYaz(id,tamam(gor(id))?'':'tamam'), durum:(id,b)=>durumYaz(id,b.dataset.d),
+  gorevAc:gorevDetay, etkinlikAc:etkinlikDetay, uyeAc:uyeDetay, tutanakAc:tutanakDetay,
+  gorev:id=>gorevPenceresi(gor(id)), gorevYeni:id=>gorevPenceresi(null,id), etkinlik:id=>etkinlikPenceresi(etk(id)), etkinlikYeni:()=>etkinlikPenceresi(null),
+  async notSil(id){await gonder('notSil',{id},'Not silindi.')},
+  herkesiSec(){const k=[...dlg.querySelectorAll('[name=davet]')],h=k.some(x=>!x.checked);k.forEach(x=>x.checked=h);davetSay()},
+  etkinlikSil:id=>onay('Silinsin mi?',`“${etk(id).ad}” ile birlikte ${D.gorevler.filter(g=>g.etkinlikId===id).length} görev ve bütün notları silinir. Takvimden de kalkar, geri getirilemez.`,'Evet, sil',()=>gonder('etkinlikSil',{id},'Silindi.')),
+  gorevSil:id=>onay('Silinsin mi?',`“${gor(id).ad}” görevi ve notları silinir. Takvimden de kalkar, geri getirilemez.`,'Evet, sil',()=>gonder('gorevSil',{id},'Görev silindi.')),
+  uyeEkle:()=>pencere('Üye ekle',metin('adlar','İsimler ve okul mailleri','','required style="min-height:170px" placeholder="Ad Soyad ad.soyad@stu.ihu.edu.tr"','Her satıra bir kişi yaz. Maili sonra da ekleyebilirsin.')+alan('ekip','Ekip','','maxlength="60" placeholder="Örneğin sosyal medya"'),'Ekle',f=>gonder('uyeEkle',Object.fromEntries(f),'Üyeler eklendi.')),
+  uye(id){const u=uye(id);pencere('Üyeyi düzenle',alan('ad','Ad soyad',u.ad,'required maxlength="80"')+alan('mail','Okul maili',u.mail,'type="email" inputmode="email" autocapitalize="none" maxlength="120" placeholder="ad.soyad@stu.ihu.edu.tr"','Görev bildirimleri buraya gider.')
+    +alan('unvan','Unvan',u.unvan,'maxlength="60" list="unvanlar"','Başkan, Başkan Yardımcısı, Sayman ve Yazman kadronun başında görünür.')+`<datalist id="unvanlar">${['Başkan','Başkan Yardımcısı','Sayman','Yazman'].map(x=>`<option value="${x}">`).join('')}</datalist>`+alan('ekip','Ekip',u.ekip,'maxlength="60"')
+    +`<label class="al">Yetki<select name="yetki">${[['','Üye: kendi görevlerini görür ve işaretler'],['yazman','Yazman: tutanak da yazar'],['yonetici','Yönetici: her şeyi düzenler']].map(([d,a])=>`<option value="${d}" ${u.yetki===d?'selected':''}>${a}</option>`).join('')}</select></label>`,'Kaydet',f=>gonder('uyeDuzenle',{...Object.fromEntries(f),id},'Kaydedildi.'),['uyeSil',id,'Üyeyi sil'])},
+  devret(){
+    const aday=D.uyeler.filter(u=>tr(u.unvan)!=='başkan').sort((a,b)=>a.ad.localeCompare(b.ad,'tr')),simdi=D.uyeler.find(u=>tr(u.unvan)==='başkan');
+    pencere('Başkanlığı devret',`<label class="al">Yeni başkan<select name="yeniId" required><option value="">Kişi seç</option>${aday.map(u=>`<option value="${esc(u.id)}" ${u.mailVar?'':'disabled'}>${esc(u.ad)}${u.mailVar?'':' (okul maili yok)'}</option>`).join('')}</select><span class="ip">Unvanı Başkan olur ve bütün yetkiler ona geçer. Listede yoksa önce Kadro bölümünden ekle.</span></label>`
+      +(simdi?`<label class="al">${esc(simdi.ad)} ne olsun?<select name="eski"><option value="uye">Yönetim Kurulu Üyesi olarak kalsın, yetkisi bitsin</option><option value="yonetici">Yönetici yetkisiyle kalsın</option><option value="ayril">Kulüpten ayrılsın, listeden çıksın</option></select></label>`:'<input type="hidden" name="eski" value="uye">'),'Devam',f=>{
+      const v=Object.fromEntries(f),y=uye(v.yeniId);if(!y){bildir('Yeni başkanı seç.');return false}
+      onay('Başkanlık devredilsin mi?',`${y.ad} başkan ve yönetici olur.`+(simdi?' '+{uye:`${simdi.ad} artık yönetici olmaz, normal üye olarak kalır.`,yonetici:`${simdi.ad} yönetici olarak kalır.`,ayril:`${simdi.ad} listeden ve görevlerinden çıkar, uygulamayı artık açamaz.`}[v.eski]:''),'Evet, devret',()=>gonder('baskanDevret',v,'Başkanlık devredildi.'));
+      return false});
+  },
+  uyeSil:id=>onay('Üye silinsin mi?',`${uye(id).ad} listeden ve atandığı bütün görevlerden çıkarılır.`,'Evet, sil',()=>gonder('uyeSil',{id},'Üye silindi.')),
+  foto:fotoPenceresi, fotoSil:id=>onay('Fotoğraf kaldırılsın mı?','Yerine isminin baş harfleri görünür.','Kaldır',()=>gonder('fotoKaydet',{hedefId:id,veri:''},'Fotoğraf kaldırıldı.')),
+  siteFoto(k,b){secilenFoto=SITE_FOTO[k];dlg.querySelectorAll('.galeri button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#onizle').innerHTML=`<img class="yuz x" src="${secilenFoto}" alt="">`},
+  async kopyala(id){
+    const e=etk(id),gs=D.gorevler.filter(g=>g.etkinlikId===id).sort(tSira);
+    const t=[`*${e.ad}*`,[e.tarih&&uzun(e.tarih),e.saat,e.yer].filter(Boolean).join(' · '),'',...gs.map(g=>`${tamam(g)?'✓':'•'} ${g.ad}: ${g.uyeler.map(uye).filter(Boolean).map(u=>u.ad).join(', ')||'atanmadı'}${g.sonTarih?` (son ${kisa(g.sonTarih)})`:''}`)].join('\n');
+    bildir(await panoya(t)?'Liste kopyalandı, gruba yapıştırabilirsin.':'Kopyalanamadı, tarayıcın izin vermedi.');
+  },
+  tutanakYeni(id){const t=tutanakTaslagi();T=t&&!t.id&&!id?t:yeniTutanak(id&&etk(id));tutanakCiz();dlg.scrollTop=0},
+  tutanak(id){const t=tut(id),k=tutanakTaslagi();T=k&&k.id===id?k:JSON.parse(JSON.stringify({...t,katilim:Object.fromEntries(t.katilim.map(x=>[x.uyeId,x.durum]))}));tutanakCiz();dlg.scrollTop=0},
+  tutanakKapat(){kapat();ciz()},
+  tutanakSifirla(){T=null;taslakYaz();kapat();ciz()},
+  hepsiGeldi(){D.uyeler.forEach(u=>T.katilim[u.id]='katildi');taslakYaz();tutanakCiz()},
+  maddeEkle(){T.maddeler.splice(Math.max(0,T.maddeler.length-1),0,{baslik:'',metin:'',kararlar:[]});taslakYaz();tutanakCiz();$(`[data-y="maddeler.${T.maddeler.length-2}.baslik"]`)?.focus()},
+  maddeSil(i){T.maddeler.splice(i,1);taslakYaz();tutanakCiz()},
+  kararEkle(i){T.maddeler[i].kararlar.push({metin:'',uyeler:[],sonTarih:'',gorevId:''});taslakYaz();tutanakCiz();document.getElementById(`k-${i}-${T.maddeler[i].kararlar.length-1}`).focus()},
+  kararSil(id){const[i,j]=iki_(id);T.maddeler[i].kararlar.splice(j,1);taslakYaz();tutanakCiz()},
+  sorumlu(id,b){const[i,j]=iki_(id);T.maddeler[i].kararlar[j].acik=!b.parentNode.open},
+  async tutanakKaydet(yayinla,b){
+    const y=b.textContent;b.disabled=true;b.textContent='Kaydediliyor…';
+    const r=await gonder('tutanakKaydet',{...T,yayinla:!!yayinla},yayinla?'Tutanak yayınlandı.':'Taslak kaydedildi.');
+    if(r){T=null;taslakYaz();tutanakDetay(r.yeniId);ciz();bildir(r.uyari||(yayinla?'Tutanak yayınlandı.':'Taslak kaydedildi.'))}else if(b.isConnected){b.disabled=false;b.textContent=y}
+  },
+  tutanakSil:id=>onay('Tutanak silinsin mi?','Tutanaktan oluşan görevler kalır, tutanak geri getirilemez.','Evet, sil',async()=>{const r=await gonder('tutanakSil',{id},'Tutanak silindi.');if(r){T=null;taslakYaz()}return r}),
+  tutanakGonder:id=>onay('Üyelere gönderilsin mi?',`Tutanak PDF olarak maili kayıtlı ${D.uyeler.filter(u=>u.mailVar).length} üyeye gider.`,'Gönder',()=>gonder('tutanakGonder',{id},'Tutanak üyelere gönderildi.')),
+  async pdf(id,b){
+    const y=b.textContent;b.disabled=true;b.textContent='Hazırlanıyor…';
+    try{const r=await sor('tutanakPdf',{id}),x=Uint8Array.from(atob(r.veri),c=>c.charCodeAt(0)),a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([x],{type:'application/pdf'}));a.download=r.ad;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);bildir('PDF indirildi.')}
+    catch(e){bildir(e.message)}b.disabled=false;b.textContent=y;
+  }
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled&&(D||['yenile','google'].includes(b.dataset.a)))is[b.dataset.a](b.dataset.id,b);else if(e.target===dlg&&sayfaCiz)kapat()});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,b=f.querySelector('button:not([type=button])');if(b.disabled)return;
+  if(f.dataset.f==='pencere'){const x=[...f.elements].find(i=>i.willValidate&&!i.checkValidity());f.querySelectorAll('.hata').forEach(h=>h.remove());f.querySelectorAll('[aria-invalid]').forEach(i=>i.removeAttribute('aria-invalid'));
+    if(x){const h=document.createElement('span');h.className='hata';h.id='hata';h.textContent=x.validity.valueMissing?'Bu alanı doldur.':x.type==='email'?'Geçerli bir mail adresi yaz.':x.validationMessage;x.after(h);x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','hata');x.focus();return}}
+  b.disabled=true;const y=b.textContent;b.textContent='Bekle…';let r;
+  if(f.dataset.f==='not'){const id=f.dataset.id,m=(notTaslak[id]||'').trim();if(m){const eski=notTaslak[id];notTaslak[id]='';r=await gonder('notEkle',{gorevId:id,metin:m});if(!r){notTaslak[id]=eski;sayfaCiz?.()}}}
+  else{r=await kaydet(new FormData(f));if(r&&f.isConnected){const t=msg.hidden?'':msg.textContent;kapat();if(t)bildir(t)}}
+  b.disabled=false;b.textContent=y;
+});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset.taslak)notTaslak[t.dataset.taslak]=t.value;
+  else if(t.dataset.s){const[i,j]=iki_(t.dataset.s),k=T.maddeler[i].kararlar[j];k.uyeler=t.checked?[...k.uyeler,t.value]:k.uyeler.filter(x=>x!==t.value);t.closest('details').querySelector('summary').textContent=k.uyeler.length?'Sorumlu: '+k.uyeler.map(uye).map(u=>u.ad).join(', '):'Sorumlu seç';taslakYaz()}
+  else if(t.dataset.y){const p=t.dataset.y.split('.'),s=p.pop();p.reduce((o,x)=>o[x],T)[s]=t.value;taslakYaz()}
+  else if(t.name==='davet')davetSay();
+  else if(t.name==='tur')$('#adEtiket').textContent=t.value==='toplanti'?'Toplantı adı':'Etkinlik adı';
+  else if(t.id==='ara'){ara=t.value;ciz()}
+  else if(t.id==='kisiAra')dlg.querySelectorAll('.cipler label').forEach(l=>l.hidden=!l.dataset.ad.includes(tr(t.value)));
+});
+document.addEventListener('change',async e=>{if(e.target.id!=='dosya'||!e.target.files[0])return;
+  try{secilenFoto=await kucult(e.target.files[0]);$('#onizle').innerHTML=`<img class="yuz x" src="${secilenFoto}" alt="">`;dlg.querySelectorAll('.galeri button').forEach(x=>x.setAttribute('aria-pressed','false'))}catch(h){bildir(h.message)}});
+document.addEventListener('keydown',e=>{if(e.target.id==='kisiAra'&&e.key==='Enter')e.preventDefault()});
+dlg.addEventListener('close',()=>{document.body.append(msg);sayfaCiz=null});
+const tazele=()=>{if(!(WEB&&!oturum)&&!document.hidden&&!bekleyen&&!(dlg.open&&!sayfaCiz))oku()};
+setInterval(tazele,60000);document.addEventListener('visibilitychange',tazele);
+clearTimeout(window.kontrol);WEB?webBasla():oku();
+}
+
 </script>
 </body>
 </html>
